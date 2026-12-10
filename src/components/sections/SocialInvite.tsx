@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 
 export default function SocialInvite() {
@@ -23,9 +21,7 @@ export default function SocialInvite() {
       {/* Subtle textured overlay */}
       <div className="absolute inset-0 bg-texture-waffle opacity-60 pointer-events-none" />
 
-      {/* Decorative floating elements */}
-      <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-totto-red/[0.03] blur-[80px] pointer-events-none" />
-      <div className="absolute bottom-20 left-20 w-48 h-48 rounded-full bg-totto-honey/[0.05] blur-[60px] pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_240px_200px_at_85%_15%,var(--color-totto-red),transparent),radial-gradient(ellipse_180px_150px_at_15%_85%,var(--color-totto-honey),transparent)] opacity-[0.04]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-8">
 
@@ -41,29 +37,29 @@ export default function SocialInvite() {
               </span>
             </div>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-totto-dark font-condensed leading-[1.05]">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-totto-dark font-condensed leading-[1.05]">
               Únete a la<br />
               <span className="text-totto-red">Comunidad</span>
             </h2>
 
-            <p className="text-base sm:text-lg text-totto-dark/60 font-light leading-relaxed max-w-md">
+            <p className="text-base sm:text-lg text-totto-dark/60 leading-relaxed max-w-md">
               Sabores secretos, el proceso artesanal diario y promociones que sólo viven en nuestro Instagram. No te lo pierdas.
             </p>
 
             {/* Stats row */}
             <div className="flex items-center gap-6 pt-2">
               <div className="flex flex-col">
-                <span className="text-3xl font-extrabold text-totto-dark font-condensed">1,086</span>
+                <span className="text-3xl font-bold text-totto-dark font-condensed">1,086</span>
                 <span className="text-[10px] text-totto-dark/40 font-semibold uppercase tracking-wider">Seguidores</span>
               </div>
               <div className="h-8 w-[1px] bg-totto-dark/10" />
               <div className="flex flex-col">
-                <span className="text-3xl font-extrabold text-totto-dark font-condensed">100+</span>
+                <span className="text-3xl font-bold text-totto-dark font-condensed">100+</span>
                 <span className="text-[10px] text-totto-dark/40 font-semibold uppercase tracking-wider">Publicaciones</span>
               </div>
               <div className="h-8 w-[1px] bg-totto-dark/10" />
               <div className="flex flex-col">
-                <span className="text-3xl font-extrabold text-totto-dark font-condensed">Diario</span>
+                <span className="text-3xl font-bold text-totto-dark font-condensed">Diario</span>
                 <span className="text-[10px] text-totto-dark/40 font-semibold uppercase tracking-wider">Contenido</span>
               </div>
             </div>
@@ -93,7 +89,7 @@ export default function SocialInvite() {
                 <div className="h-8 w-8 rounded-full bg-totto-honey flex items-center justify-center text-[8px] font-bold text-white border-2 border-[#fbf7e6] z-20">HO</div>
                 <div className="h-8 w-8 rounded-full bg-totto-pistachio flex items-center justify-center text-[8px] font-bold text-white border-2 border-[#fbf7e6] z-10">LG</div>
               </div>
-              <span className="text-[11px] text-totto-dark/40 font-medium">
+              <span className="text-[11px] text-totto-dark/40">
                 +1,086 siguen nuestros sabores
               </span>
             </div>
@@ -210,24 +206,28 @@ export default function SocialInvite() {
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#fbf7e6] to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#fbf7e6] to-transparent z-10 pointer-events-none" />
           
-          <div className="overflow-hidden select-none">
-            <div className="flex w-max flex-nowrap items-center animate-marquee-left hover:[animation-play-state:paused]">
-              {[...posts, ...posts].map((post, idx) => (
-                <div
-                  key={idx}
-                  className="shrink-0 h-28 w-28 sm:h-36 sm:w-36 rounded-2xl overflow-hidden mx-2 relative group border border-totto-red/5 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                >
-                  <Image
-                    src={post.src}
-                    alt={post.tag}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    sizes="144px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="absolute bottom-2 left-2 right-2 text-[8px] text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 truncate">
-                    {post.tag}
-                  </span>
+          <div data-marquee className="marquee-viewport select-none" role="region" aria-label="Fotos de nuestra comunidad" tabIndex={0}>
+            <div className="marquee-track flex w-max items-center">
+              {[false, true].map((duplicate) => (
+                <div key={String(duplicate)} className={duplicate ? "marquee-duplicate flex" : "flex"} aria-hidden={duplicate || undefined}>
+                  {posts.map((post) => (
+                    <div
+                      key={post.src}
+                      className="shrink-0 h-28 w-28 sm:h-36 sm:w-36 rounded-2xl overflow-hidden mx-2 relative group border border-totto-red/5 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+                    >
+                      <Image
+                        src={post.src}
+                        alt={duplicate ? "" : post.tag}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                        sizes="(min-width: 640px) 144px, 112px"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                      <span className="absolute bottom-2 left-2 right-2 text-[8px] text-white font-bold uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300 truncate">
+                        {post.tag}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>

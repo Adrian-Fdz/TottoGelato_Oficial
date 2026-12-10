@@ -24,7 +24,7 @@ export default function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({
-      lerp: 0.07, // lower = floatier / more lag
+      lerp: 0.11,
       wheelMultiplier: 0.9,
       anchors: true,
       autoRaf: true,

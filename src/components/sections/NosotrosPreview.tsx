@@ -16,7 +16,6 @@ export default function NosotrosPreview() {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 sizes="(min-width: 1024px) 35vw, 100vw"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               <span className="absolute bottom-6 left-6 inline-flex items-center gap-2 rounded-full bg-totto-red px-4 py-1.5 text-xs font-bold text-totto-cream shadow">
@@ -37,10 +36,10 @@ export default function NosotrosPreview() {
             <span className="text-totto-red font-bold uppercase tracking-widest text-xs">
               La Inspiración Detrás de la Marca
             </span>
-            <h2 className="text-3xl font-extrabold tracking-tight text-totto-dark sm:text-4xl font-condensed">
+            <h2 className="text-3xl font-bold tracking-tight text-totto-dark sm:text-4xl font-condensed">
               Nuestra Historia & Filosofía
             </h2>
-            <p className="text-lg text-totto-dark/90 leading-relaxed font-light">
+            <p className="text-lg text-totto-dark/90 leading-relaxed">
               Totto Gelato nació de la pasión por la heladería tradicional italiana y está inspirado en <strong>Totto</strong>, nuestro noble San Bernardo de 10 años que le da identidad y calidez a nuestro local.
             </p>
             <div className="space-y-4 text-sm sm:text-base text-totto-dark/75 leading-relaxed">

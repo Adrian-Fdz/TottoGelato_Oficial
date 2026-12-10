@@ -39,11 +39,11 @@ export default function AboutHero() {
               NUESTRA HISTORIA Y PASIÓN
             </span>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-condensed text-white leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight font-condensed text-white leading-[1.1]">
               De Florencia a la Narvarte
             </h1>
 
-            <p className="text-sm sm:text-base text-totto-cream/80 leading-relaxed font-light max-w-2xl">
+            <p className="text-sm sm:text-base text-totto-cream/80 leading-relaxed max-w-2xl">
               Conoce el origen, el método y la filosofía detrás del gelato más cremoso de la Ciudad de México. Una receta honesta que combina la técnica florentina con los mejores ingredientes locales.
             </p>
 
@@ -62,7 +62,7 @@ export default function AboutHero() {
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-bold text-xs sm:text-sm text-totto-cream leading-tight">Ingredientes naturales</h4>
-                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug font-light">Seleccionados con cuidado y sin conservadores.</p>
+                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug">Seleccionados con cuidado y sin conservadores.</p>
                 </div>
               </div>
 
@@ -78,7 +78,7 @@ export default function AboutHero() {
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-bold text-xs sm:text-sm text-totto-cream leading-tight">Hecho diariamente</h4>
-                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug font-light">Pequeños lotes para garantizar frescura y calidad.</p>
+                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug">Pequeños lotes para garantizar frescura y calidad.</p>
                 </div>
               </div>
 
@@ -94,7 +94,7 @@ export default function AboutHero() {
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-bold text-xs sm:text-sm text-totto-cream leading-tight">Recetas con historia</h4>
-                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug font-light">Inspiradas en la tradición italiana, hechas en México.</p>
+                  <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug">Inspiradas en la tradición italiana, hechas en México.</p>
                 </div>
               </div>
 
@@ -121,7 +121,8 @@ export default function AboutHero() {
                 src="/images/nosotros_hero_gelato_wide.webp"
                 alt="Gelatos artesanales en vitrina de Totto Gelato"
                 fill
-                priority
+                loading="eager"
+                fetchPriority="high"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 80vw"
               />

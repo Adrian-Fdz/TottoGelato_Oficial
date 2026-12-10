@@ -18,17 +18,17 @@ export default function MisionVisionValores() {
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-5 left-6 text-white text-[10px] font-bold uppercase tracking-widest bg-totto-red px-3.5 py-1 rounded-md border border-white/10 backdrop-blur-sm">
+            <span className="absolute bottom-5 left-6 text-white text-[10px] font-bold uppercase tracking-widest bg-totto-red px-3.5 py-1 rounded-md border border-white/10">
               NUESTRO PROPÓSITO
             </span>
           </div>
           
           <div className="p-8 md:p-10 flex-grow flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <h3 className="font-condensed text-3xl font-extrabold text-totto-dark group-hover:text-totto-red transition-colors duration-300">
+              <h3 className="font-condensed text-3xl font-bold text-totto-dark group-hover:text-totto-red transition-colors duration-300">
                 Nuestra Misión
               </h3>
-              <p className="text-sm md:text-base text-totto-dark/80 leading-relaxed font-light font-sans">
+              <p className="text-sm md:text-base text-totto-dark/80 leading-relaxed font-sans">
                 En Totto Gelato creamos una experiencia única y deliciosa a través de productos de calidad excepcional. Trabajamos con pasión en un ambiente humano y colaborativo, donde cada persona aporta valor para sorprender a nuestros clientes y generar conexiones reales. Buscamos crear riqueza compartida, beneficiando tanto a nuestro equipo como a la comunidad que nos rodea.
               </p>
             </div>
@@ -47,17 +47,17 @@ export default function MisionVisionValores() {
               sizes="(min-width: 1024px) 40vw, 100vw"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-5 left-6 text-white text-[10px] font-bold uppercase tracking-widest bg-totto-pistachio px-3.5 py-1 rounded-md border border-white/10 backdrop-blur-sm">
+            <span className="absolute bottom-5 left-6 text-white text-[10px] font-bold uppercase tracking-widest bg-totto-pistachio px-3.5 py-1 rounded-md border border-white/10">
               NUESTRO RUMBO
             </span>
           </div>
           
           <div className="p-8 md:p-10 flex-grow flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <h3 className="font-condensed text-3xl font-extrabold text-totto-dark group-hover:text-totto-pistachio transition-colors duration-300">
+              <h3 className="font-condensed text-3xl font-bold text-totto-dark group-hover:text-totto-pistachio transition-colors duration-300">
                 Nuestra Visión
               </h3>
-              <p className="text-sm md:text-base text-totto-dark/80 leading-relaxed font-light font-sans">
+              <p className="text-sm md:text-base text-totto-dark/80 leading-relaxed font-sans">
                 Expandir la experiencia de Totto Gelato a más comunidades, llevando nuestros sabores únicos y artesanales a todo México, para que cada persona descubra la magia de los gelatos hechos con pasión, calidad y creatividad. Queremos que Totto Gelato sea sinónimo de momentos felices y memorables en cada rincón del país.
               </p>
             </div>
@@ -75,10 +75,10 @@ export default function MisionVisionValores() {
           <span className="text-totto-red font-bold uppercase tracking-[0.2em] text-xs">
             LO QUE NOS GUÍA
           </span>
-          <h2 className="text-3xl font-extrabold tracking-tight text-totto-dark sm:text-4xl font-condensed">
+          <h2 className="text-3xl font-bold tracking-tight text-totto-dark sm:text-4xl font-condensed">
             Nuestros Valores
           </h2>
-          <p className="text-sm sm:text-base text-totto-dark/70 font-light leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-totto-dark/70 leading-relaxed font-sans">
             Lo que guía cada receta, cada lote y cada experiencia en Totto Gelato.
           </p>
         </div>
@@ -101,7 +101,7 @@ export default function MisionVisionValores() {
               <h4 className="font-condensed text-xl font-bold text-totto-dark group-hover:text-totto-red transition-colors duration-300">
                 Calidad
               </h4>
-              <p className="text-xs text-totto-dark/75 leading-relaxed font-light font-sans">
+              <p className="text-xs text-totto-dark/75 leading-relaxed font-sans">
                 Elaboramos cada sabor con ingredientes frescos y naturales, garantizando una experiencia de excelencia en cada bocado.
               </p>
             </div>
@@ -126,7 +126,7 @@ export default function MisionVisionValores() {
               <h4 className="font-condensed text-xl font-bold text-totto-dark group-hover:text-totto-honey transition-colors duration-300">
                 Innovación
               </h4>
-              <p className="text-xs text-totto-dark/75 leading-relaxed font-light font-sans">
+              <p className="text-xs text-totto-dark/75 leading-relaxed font-sans">
                 Nos apasiona crear sabores únicos, explorando combinaciones que sorprendan y deleiten a nuestros clientes.
               </p>
             </div>
@@ -151,7 +151,7 @@ export default function MisionVisionValores() {
               <h4 className="font-condensed text-xl font-bold text-totto-dark group-hover:text-totto-red-light transition-colors duration-300">
                 Pasión
               </h4>
-              <p className="text-xs text-totto-dark/75 leading-relaxed font-light font-sans">
+              <p className="text-xs text-totto-dark/75 leading-relaxed font-sans">
                 Ponemos el corazón en cada helado, trabajando con dedicación para compartir nuestra pasión por el auténtico gelato.
               </p>
             </div>
@@ -176,7 +176,7 @@ export default function MisionVisionValores() {
               <h4 className="font-condensed text-xl font-bold text-totto-dark group-hover:text-totto-pistachio transition-colors duration-300">
                 Responsabilidad
               </h4>
-              <p className="text-xs text-totto-dark/75 leading-relaxed font-light font-sans">
+              <p className="text-xs text-totto-dark/75 leading-relaxed font-sans">
                 Actuamos con responsabilidad, apoyando la sostenibilidad y siendo una fuerza positiva en nuestra comunidad.
               </p>
             </div>

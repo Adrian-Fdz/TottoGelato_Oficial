@@ -8,24 +8,24 @@ export default function AboutCTA() {
         
         {/* Background Texture & Light effect */}
         <div className="absolute inset-0 bg-texture opacity-10 pointer-events-none"></div>
-        <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none"></div>
+        <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_230px_200px_at_top_left,white,transparent)] opacity-5"></div>
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           
           {/* LEFT: Text & Buttons */}
           <div className="lg:col-span-7 space-y-6 flex flex-col items-center lg:items-start text-center lg:text-left" data-reveal="left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10">
               <span className="h-1.5 w-1.5 rounded-full bg-totto-honey animate-pulse"></span>
               <span className="text-totto-cream font-bold uppercase tracking-widest text-[9px]">
                 VISÍTANOS HOY
               </span>
             </div>
             
-            <h3 className="text-3xl md:text-4xl font-extrabold font-condensed leading-tight">
+            <h3 className="text-3xl md:text-4xl font-bold font-condensed leading-tight">
               ¿Listo para probar la diferencia?
             </h3>
             
-            <p className="text-sm md:text-base text-totto-cream/80 font-light leading-relaxed max-w-lg">
+            <p className="text-sm md:text-base text-totto-cream/80 leading-relaxed max-w-lg">
               Pásate por nuestro local en la colonia Narvarte o descubre la selección de sabores especiales que tenemos preparados para este mes.
             </p>
             

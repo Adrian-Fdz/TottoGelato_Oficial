@@ -67,7 +67,7 @@ export default function Galeria() {
             Momentos Totto Gelato
           </h2>
           <p className="mt-4 text-base md:text-lg text-totto-cream/80">
-            Sabor artesanal que entra por los ojos. Pasa el cursor por encima para pausar y contemplar cada momento.
+            Sabor artesanal que entra por los ojos.
           </p>
         </div>
 
@@ -75,24 +75,24 @@ export default function Galeria() {
         <div className="space-y-4">
 
           {/* Row 1: Top Row - Taller - Scrolls Left */}
-          <div className="w-full overflow-hidden select-none relative py-4">
-            <div className="flex w-max flex-nowrap items-center animate-marquee-left hover:[animation-play-state:paused]">
+          <div data-marquee className="marquee-viewport w-full select-none relative py-4" role="region" aria-label="Fotos del taller" tabIndex={0}>
+            <div className="marquee-track flex w-max items-center">
               <div className="flex shrink-0 items-center gap-6 pr-6">
                 {renderRow(row1, "row1-a", "h-56 md:h-72", false)}
               </div>
-              <div className="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+              <div className="marquee-duplicate flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
                 {renderRow(row1, "row1-b", "h-56 md:h-72", true)}
               </div>
             </div>
           </div>
 
           {/* Row 2: Bottom Row - Shorter - Scrolls Right */}
-          <div className="w-full overflow-hidden select-none relative py-4">
-            <div className="flex w-max flex-nowrap items-center animate-marquee-right hover:[animation-play-state:paused]">
+          <div data-marquee className="marquee-viewport w-full select-none relative py-4" role="region" aria-label="Fotos de Totto Gelato" tabIndex={0}>
+            <div className="marquee-track marquee-track-reverse flex w-max items-center">
               <div className="flex shrink-0 items-center gap-6 pr-6">
                 {renderRow(row2, "row2-a", "h-40 md:h-52", false)}
               </div>
-              <div className="flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
+              <div className="marquee-duplicate flex shrink-0 items-center gap-6 pr-6" aria-hidden="true">
                 {renderRow(row2, "row2-b", "h-40 md:h-52", true)}
               </div>
             </div>

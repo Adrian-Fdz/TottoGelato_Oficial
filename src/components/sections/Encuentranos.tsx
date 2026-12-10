@@ -48,7 +48,7 @@ export default function Encuentranos() {
           <span className="text-totto-red font-bold uppercase tracking-[0.2em] text-[11px] sm:text-xs block">
             COLONIA VÉRTIZ NARVARTE · CDMX
           </span>
-          <h2 className="text-4xl font-extrabold tracking-tight text-totto-dark sm:text-5xl font-condensed">
+          <h2 className="text-4xl font-bold tracking-tight text-totto-dark sm:text-5xl font-condensed">
             Encuéntranos
           </h2>
           <p className="text-sm sm:text-base text-totto-dark/60 max-w-lg mx-auto leading-relaxed">
@@ -230,7 +230,7 @@ export default function Encuentranos() {
                 className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"
               />
               <div className="absolute bottom-4 left-4 z-20">
-                <span className="inline-flex items-center rounded-full bg-totto-dark/70 backdrop-blur px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
+                <span className="inline-flex items-center rounded-full bg-totto-dark/85 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   Nuestra Vitrina
                 </span>
               </div>
@@ -246,7 +246,7 @@ export default function Encuentranos() {
                 className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"
               />
               <div className="absolute bottom-4 left-4 z-20">
-                <span className="inline-flex items-center rounded-full bg-totto-dark/70 backdrop-blur px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
+                <span className="inline-flex items-center rounded-full bg-totto-dark/85 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">
                   Calidad Artesanal
                 </span>
               </div>

@@ -1,31 +1,40 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "@/components/ui/TransitionLink";
+
+const heroImage = { alt: "", sizes: "100vw" };
+const { props: desktopImage } = getImageProps({
+  ...heroImage,
+  src: "/images/Hero.webp",
+  width: 1633,
+  height: 700,
+});
+const { props: mobileImage } = getImageProps({
+  ...heroImage,
+  src: "/images/HeroMobile.webp",
+  width: 1450,
+  height: 1920,
+  loading: "eager",
+  fetchPriority: "high",
+});
 
 export default function Hero() {
   return (
     <section className="relative flex w-full min-h-[720px] md:min-h-[420px] md:h-[44.25vw] max-h-[720px] items-start md:items-center overflow-hidden border-b border-totto-red/10">
 
-      {/* Background Image (Desktop: Hero.webp, Mobile: HeroMobile.webp) */}
-      <div className="absolute inset-0 z-0">
-        {/* Mobile Background: Taller vertical image, centered */}
-        <Image
-          src="/images/HeroMobile.webp"
-          alt="Fondo oficial Totto Gelato Móvil"
-          fill
-          priority
-          sizes="100vw"
-          className="block md:hidden object-cover object-center"
+      <picture className="absolute inset-0 z-0">
+        <source
+          media="(min-width: 48rem)"
+          srcSet={desktopImage.srcSet}
+          sizes={desktopImage.sizes}
+          width={desktopImage.width}
+          height={desktopImage.height}
         />
-        {/* Desktop Background: Landscape image, right-bottom aligned */}
-        <Image
-          src="/images/Hero.webp"
-          alt="Fondo oficial Totto Gelato"
-          fill
-          priority
-          sizes="100vw"
-          className="hidden md:block object-cover object-[right_100%]"
+        <img
+          {...mobileImage}
+          alt=""
+          className="h-full w-full object-cover object-center md:object-[right_100%]"
         />
-      </div>
+      </picture>
 
       <div className="mx-auto max-w-7xl px-6 md:px-8 w-full relative z-10 pt-16 md:pt-0">
         {/* TEXT CONTENT (Centered on mobile, left-aligned on desktop) */}
@@ -42,7 +51,7 @@ export default function Hero() {
           </h1>
 
           {/* BRAND SUBTITLE (Only desktop) */}
-          <p className="hidden md:block text-lg md:text-xl text-totto-cream font-medium max-w-xl drop-shadow-md leading-relaxed">
+          <p className="hidden md:block text-lg md:text-xl text-totto-cream max-w-xl drop-shadow-md leading-relaxed">
             Recetas tradicionales italianas elaboradas diariamente de forma artesanal, con fruta fresca local y sin conservadores artificiales.
           </p>
 

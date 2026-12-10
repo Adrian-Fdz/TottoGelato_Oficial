@@ -98,7 +98,7 @@ export default function Proceso() {
           {pasos.map((paso, index) => (
             <div
               key={paso.num}
-              className="group flex flex-col justify-between p-6 bg-white/80 backdrop-blur-sm hover:bg-white/95 rounded-3xl border border-totto-red/10 hover:border-totto-red/20 shadow-sm hover:shadow-md transition-all duration-300 relative"
+              className="group flex flex-col justify-between p-6 bg-white/90 hover:bg-white/95 rounded-3xl border border-totto-red/10 hover:border-totto-red/20 shadow-sm hover:shadow-md transition-all duration-300 relative"
             >
               {/* Desktop Connecting Line (optional visual guide) */}
               {index < 3 && (
@@ -111,7 +111,7 @@ export default function Proceso() {
                   <div className={`h-12 w-12 flex items-center justify-center rounded-2xl border ${paso.color}`}>
                     {paso.icon}
                   </div>
-                  <span className="font-condensed font-black text-3xl tracking-tight text-totto-red-dark">
+                  <span className="font-condensed font-bold text-3xl tracking-tight text-totto-red-dark">
                     {paso.num}
                   </span>
                 </div>

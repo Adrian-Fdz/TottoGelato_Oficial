@@ -64,7 +64,7 @@ export default function SaboresCatalog() {
           <span className="text-totto-red font-bold uppercase tracking-widest text-xs">
             Catálogo completo
           </span>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-totto-dark font-condensed">
+          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-totto-dark font-condensed">
             Nuestros <span className="text-[#8f1f1f]">sabores</span>
           </h1>
           <p className="text-base sm:text-lg text-totto-dark/80 max-w-2xl mx-auto leading-relaxed">
@@ -147,7 +147,7 @@ export default function SaboresCatalog() {
       {/* ACCESSIBLE INGREDIENTS MODAL */}
       {selectedSabor && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fade-in"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -162,7 +162,7 @@ export default function SaboresCatalog() {
             <button
               onClick={() => setSelectedSabor(null)}
               aria-label="Cerrar"
-              className="absolute top-5 right-5 z-20 h-10 w-10 flex items-center justify-center rounded-full bg-white/90 backdrop-blur shadow-md hover:bg-totto-red hover:text-totto-cream hover:scale-105 active:scale-95 text-totto-dark transition-all cursor-pointer"
+              className="absolute top-5 right-5 z-20 h-10 w-10 flex items-center justify-center rounded-full bg-white/95 shadow-md hover:bg-totto-red hover:text-totto-cream hover:scale-105 active:scale-95 text-totto-dark transition-all cursor-pointer"
             >
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -201,7 +201,7 @@ export default function SaboresCatalog() {
                     {selectedSabor.nombre}
                   </h2>
 
-                  <p className="text-sm text-totto-dark/80 leading-relaxed font-light">
+                  <p className="text-sm text-totto-dark/80 leading-relaxed">
                     {selectedSabor.descripcion}
                   </p>
 

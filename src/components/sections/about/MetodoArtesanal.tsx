@@ -151,7 +151,7 @@ export default function MetodoArtesanal() {
   const activePhase = phases[displayedStep];
 
   return (
-    <section id="metodo-artesanal" className="snap-section py-20 bg-white/60 backdrop-blur-sm border-y border-totto-red/5 relative z-10">
+    <section id="metodo-artesanal" className="snap-section py-20 bg-white/75 border-y border-totto-red/5 relative z-10">
       <div className="mx-auto max-w-5xl px-6 md:px-8">
         
         {/* Section Header */}
@@ -162,10 +162,10 @@ export default function MetodoArtesanal() {
               MÉTODO Y ARTESANALIDAD
             </span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-totto-dark font-condensed leading-[1.1]">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-totto-dark font-condensed leading-[1.1]">
             Cómo Trabajamos
           </h2>
-          <p className="text-base sm:text-lg text-totto-dark/70 font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg text-totto-dark/70 max-w-2xl mx-auto leading-relaxed">
             Crear gelato real requiere paciencia, dedicación e insumos de primera calidad. Sigue las fases de nuestro taller.
           </p>
         </div>
@@ -250,11 +250,11 @@ export default function MetodoArtesanal() {
                 </span>
               </div>
               
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-totto-dark font-condensed leading-tight">
+              <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-totto-dark font-condensed leading-tight">
                 {activePhase.title}
               </h3>
               
-              <p className="text-totto-dark/80 leading-relaxed text-sm md:text-base font-light font-sans min-h-[100px]">
+              <p className="text-totto-dark/80 leading-relaxed text-sm md:text-base font-sans min-h-[100px]">
                 {activePhase.description}
               </p>
 
@@ -286,12 +286,11 @@ export default function MetodoArtesanal() {
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 
                 {/* Dynamic icon badge */}
-                <div className="absolute top-3 left-3 h-8 w-8 flex items-center justify-center rounded-lg bg-white/95 backdrop-blur-sm text-totto-red border border-white/20 shadow-md">
+                <div className="absolute top-3 left-3 h-8 w-8 flex items-center justify-center rounded-lg bg-white/95 text-totto-red border border-white/20 shadow-md">
                   {activePhase.icon}
                 </div>
 

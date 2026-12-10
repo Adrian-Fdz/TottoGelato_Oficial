@@ -48,7 +48,7 @@ export default function Header() {
             alt="Totto Gelato"
             width={1800}
             height={1200}
-            priority
+            loading="eager"
             sizes="(min-width: 768px) 66px, 60px"
             className="h-10 md:h-11 w-auto transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-soft)] group-hover:scale-105"
           />
@@ -62,7 +62,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className={`font-medium transition-colors duration-[var(--duration-base)] relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-totto-cream after:transition-[width] after:duration-[var(--duration-base)] after:ease-[var(--ease-out-soft)] hover:text-white hover:after:w-full ${
+                  className={`font-semibold transition-colors duration-[var(--duration-base)] relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-totto-cream after:transition-[width] after:duration-[var(--duration-base)] after:ease-[var(--ease-out-soft)] hover:text-white hover:after:w-full ${
                     pathname === link.href
                       ? "text-white after:w-full"
                       : "text-totto-cream/90 after:w-0"
@@ -134,7 +134,7 @@ export default function Header() {
                 <Link
                   href={link.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="block font-medium text-totto-cream/90 hover:text-white transition-colors py-2"
+                  className="block font-semibold text-totto-cream/90 hover:text-white transition-colors py-2"
                 >
                   {link.label}
                 </Link>

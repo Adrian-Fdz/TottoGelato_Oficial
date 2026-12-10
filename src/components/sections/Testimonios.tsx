@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Testimonial {
   id: number;
@@ -67,8 +67,6 @@ const testimonials: Testimonial[] = [
   },
 ];
 
-const DURATION = 7000;
-
 /* Defined at module scope: a component declared inside another component is
    a fresh type on every render, which remounts its subtree needlessly. */
 function SourceIcon({ source }: { source: string }) {
@@ -89,51 +87,54 @@ function SourceIcon({ source }: { source: string }) {
 }
 
 export default function Testimonios() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [progress, setProgress] = useState(0);
-  // Bumped whenever the rotation should start over — choosing a review by hand
-  // restarts the countdown instead of leaving the user mid-interval.
-  const [cycle, setCycle] = useState(0);
+  const [pendingIndex, setPendingIndex] = useState<number | null>(null);
+  const [canAutoPlay, setCanAutoPlay] = useState(false);
 
-  // The timers own themselves: created and torn down by the effect, with every
-  // state update happening inside an interval callback rather than in the
-  // effect body, so a render never cascades straight into another render.
   useEffect(() => {
-    const tick = 40;
-    const inc = (tick / DURATION) * 100;
-    let fadeTimeout: ReturnType<typeof setTimeout> | undefined;
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) return;
 
-    const progressTick = setInterval(() => {
-      setProgress((p) => (p >= 100 ? 0 : p + inc));
-    }, tick);
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    const updateAutoPlay = () => setCanAutoPlay(inView && !document.hidden && !motion.matches);
 
-    const autoPlay = setInterval(() => {
-      setIsTransitioning(true);
-      fadeTimeout = setTimeout(() => {
-        setActiveIndex((prev) => (prev + 1) % testimonials.length);
-        setIsTransitioning(false);
-        setProgress(0);
-      }, 350);
-    }, DURATION);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateAutoPlay();
+    });
+    observer.observe(section);
+    document.addEventListener("visibilitychange", updateAutoPlay);
+    motion.addEventListener("change", updateAutoPlay);
 
     return () => {
-      clearInterval(progressTick);
-      clearInterval(autoPlay);
-      clearTimeout(fadeTimeout);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", updateAutoPlay);
+      motion.removeEventListener("change", updateAutoPlay);
     };
-  }, [cycle]);
+  }, []);
+
+  useEffect(() => {
+    if (pendingIndex === null) return;
+
+    const timeout = setTimeout(() => {
+      setActiveIndex(pendingIndex);
+      setPendingIndex(null);
+    }, 350);
+
+    return () => clearTimeout(timeout);
+  }, [pendingIndex]);
 
   const selectTestimonial = (index: number) => {
-    if (index === activeIndex || isTransitioning) return;
-    setIsTransitioning(true);
-    setTimeout(() => {
+    if (index === activeIndex || pendingIndex !== null) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setActiveIndex(index);
-      setIsTransitioning(false);
-      setProgress(0);
-      // Re-running the effect is what restarts both timers
-      setCycle((c) => c + 1);
-    }, 350);
+      return;
+    }
+
+    setPendingIndex(index);
   };
 
   const active = testimonials[activeIndex];
@@ -141,6 +142,7 @@ export default function Testimonios() {
 
   return (
     <section
+      ref={sectionRef}
       id="testimonios"
       className="snap-section relative py-28 overflow-hidden"
     >
@@ -148,8 +150,7 @@ export default function Testimonios() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#fbf7e6] via-[#f8f0d4] to-[#fbf7e6]" />
       
       {/* Subtle radial glow accent */}
-      <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-totto-red/[0.03] blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-totto-honey/[0.04] blur-[100px] pointer-events-none" />
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_420px_360px_at_25%_50%,var(--color-totto-red),transparent),radial-gradient(ellipse_320px_280px_at_90%_85%,var(--color-totto-honey),transparent)] opacity-[0.04]" />
       
       {/* Top edge accent */}
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-totto-red/15 to-transparent" />
@@ -162,15 +163,15 @@ export default function Testimonios() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-5" data-reveal>
           <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-totto-red/5 border border-totto-red/10">
-            <span className="h-1.5 w-1.5 rounded-full bg-totto-honey animate-pulse" />
+            <span className="h-1.5 w-1.5 rounded-full bg-totto-honey" />
             <span className="text-totto-red font-bold uppercase tracking-[0.25em] text-[9px] sm:text-[10px]">
               OPINIONES VERIFICADAS
             </span>
           </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-totto-dark font-condensed leading-[1.05]">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-totto-dark font-condensed leading-[1.05]">
             Lo Que Dicen<br className="hidden sm:block" /> Nuestros Clientes
           </h2>
-          <p className="text-sm sm:text-base text-totto-dark/50 font-light max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-totto-dark/50 max-w-xl mx-auto leading-relaxed">
             Reseñas reales de quienes ya descubrieron la diferencia del gelato artesanal auténtico.
           </p>
         </div>
@@ -186,10 +187,8 @@ export default function Testimonios() {
             </div>
 
             <div
-              className={`relative z-10 transition-all duration-350 ${
-                isTransitioning
-                  ? "opacity-0 translate-y-3 scale-[0.98]"
-                  : "opacity-100 translate-y-0 scale-100"
+              className={`relative z-10 transition-opacity duration-350 motion-reduce:transition-none ${
+                pendingIndex === null ? "opacity-100" : "opacity-0"
               }`}
             >
               {/* Stars */}
@@ -206,7 +205,7 @@ export default function Testimonios() {
               </div>
 
               {/* Review text */}
-              <blockquote className="text-xl sm:text-2xl md:text-3xl text-totto-dark/85 font-light leading-relaxed tracking-tight font-sans mb-8">
+              <blockquote className="text-xl sm:text-2xl md:text-3xl text-totto-dark/85 leading-relaxed tracking-tight font-sans mb-8">
                 &ldquo;{active.review}&rdquo;
               </blockquote>
 
@@ -222,7 +221,7 @@ export default function Testimonios() {
                   <span className="font-bold text-totto-dark text-base">
                     {active.name}
                   </span>
-                  <span className="text-xs text-totto-dark/40 font-medium">
+                  <span className="text-xs text-totto-dark/40">
                     {active.role} · {active.date}
                   </span>
                 </div>
@@ -256,8 +255,12 @@ export default function Testimonios() {
                     }`}
                   >
                     {/* Progress bar on active */}
-                    {isActive && (
-                      <div className="absolute bottom-0 left-0 h-[2px] bg-totto-red rounded-full transition-all duration-75" style={{ width: `${progress}%` }} />
+                    {isActive && canAutoPlay && pendingIndex === null && (
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-totto-red motion-safe:animate-[testimonial-progress_7s_linear_both] motion-reduce:hidden"
+                        onAnimationEnd={() => selectTestimonial((activeIndex + 1) % testimonials.length)}
+                      />
                     )}
                     
                     <div className="flex items-center gap-3">
@@ -297,15 +300,15 @@ export default function Testimonios() {
             {/* Mini stats strip */}
             <div className="grid grid-cols-3 gap-3 pt-2">
               <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-extrabold text-totto-dark font-condensed">4.7</span>
+                <span className="block text-2xl font-bold text-totto-dark font-condensed">4.7</span>
                 <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Calificación</span>
               </div>
               <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-extrabold text-totto-dark font-condensed">175+</span>
+                <span className="block text-2xl font-bold text-totto-dark font-condensed">175+</span>
                 <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Reseñas</span>
               </div>
               <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-extrabold text-totto-dark font-condensed">100%</span>
+                <span className="block text-2xl font-bold text-totto-dark font-condensed">100%</span>
                 <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Recomiendan</span>
               </div>
             </div>

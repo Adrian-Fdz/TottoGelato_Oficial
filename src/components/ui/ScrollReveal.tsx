@@ -64,7 +64,19 @@ export default function ScrollReveal() {
       observer.observe(el);
     }
 
-    return () => observer.disconnect();
+    const marquees = document.querySelectorAll("[data-marquee]");
+    const marqueeObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute("data-marquee-visible", entry.isIntersecting);
+      }
+    });
+
+    for (const marquee of marquees) marqueeObserver.observe(marquee);
+
+    return () => {
+      observer.disconnect();
+      marqueeObserver.disconnect();
+    };
   }, [pathname]);
 
   return null;

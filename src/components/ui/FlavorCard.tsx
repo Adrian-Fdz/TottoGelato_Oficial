@@ -67,7 +67,7 @@ export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
           {sabor.etiquetas.map((tag) => (
             <span
               key={tag}
-              className="bg-white/90 backdrop-blur-sm text-totto-dark border border-totto-dark/10 font-medium text-[9px] px-2 py-0.5 rounded-full shadow-sm"
+              className="bg-white/95 text-totto-dark border border-totto-dark/10 font-semibold text-[9px] px-2 py-0.5 rounded-full shadow-sm"
             >
               {getTagLabel(tag)}
             </span>

@@ -18,12 +18,12 @@ export default function Historia() {
               </span>
             </div>
             
-            <h2 className="text-3xl font-extrabold tracking-tight text-totto-dark sm:text-4xl md:text-5xl font-condensed leading-[1.15]">
+            <h2 className="text-3xl font-bold tracking-tight text-totto-dark sm:text-4xl md:text-5xl font-condensed leading-[1.15]">
               El Sueño de Traer <br />
               <span className="text-totto-red">Italia a la Narvarte</span>
             </h2>
             
-            <div className="space-y-5 text-totto-dark/85 leading-relaxed text-base font-light">
+            <div className="space-y-5 text-totto-dark/85 leading-relaxed text-base">
               <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-totto-red first-letter:float-left first-letter:mr-3 first-letter:line-height-[0.8] first-letter:font-condensed">
                 Totto Gelato nació de un viaje de aprendizaje a Florencia, la cuna del gelato. Fascinados por la textura sedosa y la pureza de sabores que caracterizan a las gelaterías artesanales italianas tradicionales, nos propusimos entender el arte de la formulación exacta.
               </p>
@@ -49,7 +49,6 @@ export default function Historia() {
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(min-width: 1024px) 30vw, 100vw"
-                priority
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               <span className="absolute bottom-6 left-6 inline-flex items-center rounded-full bg-totto-red px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-totto-cream shadow-md border border-white/10">

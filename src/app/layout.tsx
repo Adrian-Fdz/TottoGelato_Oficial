@@ -5,31 +5,31 @@ import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SmoothScroll from "@/components/ui/SmoothScroll";
+import { siteUrl } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+  weight: ["400", "600", "700", "800"],
 });
 
 const oswald = Oswald({
   variable: "--font-oswald",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "variable",
 });
 
+const shareImage = "/images/totto-social.jpg";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tottogelato.mx"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Totto Gelato | Gelatería Artesanal en CDMX",
     template: "%s",
   },
   description: "Descubre el auténtico gelato artesanal en CDMX. Sabores únicos hechos con ingredientes frescos y pasión. Visítanos en nuestra tienda física o contáctanos.",
-  icons: {
-    icon: "/FaviWebi.svg",
-  },
   openGraph: {
     type: "website",
     locale: "es_MX",
@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     url: "/",
     title: "Totto Gelato | Gelatería Artesanal en CDMX",
     description: "Gelato artesanal elaborado en lotes pequeños con frutas frescas e ingredientes de Italia. Vértiz Narvarte, CDMX.",
-    images: [{ url: "/images/LogoHeader.webp", alt: "Totto Gelato" }],
+    images: [{ url: shareImage, width: 1200, height: 630, alt: "Totto Gelato" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Totto Gelato | Gelatería Artesanal en CDMX",
     description: "Gelato artesanal elaborado en lotes pequeños con frutas frescas e ingredientes de Italia.",
-    images: ["/images/LogoHeader.webp"],
+    images: [{ url: shareImage, alt: "Totto Gelato" }],
   },
 };
 
@@ -95,9 +95,9 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "IceCreamShop",
               "name": "Totto Gelato",
-              "image": "https://tottogelato.mx/images/LogoHeader.webp",
-              "@id": "https://tottogelato.mx/#organization",
-              "url": "https://tottogelato.mx",
+              "image": `${siteUrl}/images/LogoHeader.webp`,
+              "@id": `${siteUrl}/#organization`,
+              "url": siteUrl,
               "telephone": "+525528906616",
               "address": {
                 "@type": "PostalAddress",
