@@ -4,43 +4,54 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "@/components/ui/TransitionLink";
+import Magnetic from "@/components/ui/Magnetic";
+import { setScrollLocked } from "@/components/ui/SmoothScroll";
+
+const navLinks = [
+  { href: "/sabores", label: "Nuestros sabores" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/#encuentranos", label: "Encuéntranos" },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  // Lift the bar off the page once the user leaves the top, so the sticky
-  // header reads as floating above the content instead of sitting in it.
+  // Past the very top the full-width bar folds into a floating pill. The
+  // header keeps the same outer height in both states, so the page below
+  // never jumps when it morphs.
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navLinks = [
-    { href: "/sabores", label: "Nuestros sabores" },
-    { href: "/nosotros", label: "Nosotros" },
-    { href: "/#encuentranos", label: "Encuéntranos" },
-  ];
+  // Lock the page behind the full-screen mobile menu.
+  useEffect(() => {
+    setScrollLocked(isMenuOpen);
+    return () => setScrollLocked(false);
+  }, [isMenuOpen]);
+  const close = () => setIsMenuOpen(false);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full border-b border-[#520909] bg-[#690d0d] transition-shadow duration-[var(--duration-base)] ease-[var(--ease-out-soft)] ${
-        isScrolled ? "shadow-lg shadow-black/25" : "shadow-none"
+      className={`sticky top-0 z-50 w-full transition-[background-color,padding] duration-500 ease-[var(--ease-out-soft)] ${
+        isScrolled ? "bg-transparent py-2" : "bg-[#690d0d] py-0"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-8">
-        
+      <div
+        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-[var(--ease-out-soft)] ${
+          isScrolled
+            ? "max-w-5xl rounded-full border border-white/10 bg-[#690d0d]/90 px-3 py-2 shadow-xl shadow-black/25 backdrop-blur-md md:px-4 mx-3 sm:mx-4 lg:mx-auto"
+            : "max-w-7xl border border-transparent px-6 py-4 md:px-8"
+        }`}
+      >
         <Link
           href="/"
-          onClick={() => setIsMenuOpen(false)}
-          className="flex items-center group"
+          onClick={close}
+          className="group flex items-center"
           aria-label="Totto Gelato Inicio"
         >
           <Image
@@ -50,22 +61,96 @@ export default function Header() {
             height={1200}
             loading="eager"
             sizes="(min-width: 768px) 66px, 60px"
-            className="h-10 md:h-11 w-auto transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-soft)] group-hover:scale-105"
+            className="h-10 w-auto transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-rotate-6 group-hover:scale-110 md:h-11"
           />
         </Link>
 
         {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-8 lg:flex">
-          <ul className="flex items-center gap-8">
-            {navLinks.map((link) => (
-              <li key={link.href}>
+        <nav className="hidden items-center gap-2 lg:flex" aria-label="Principal">
+          <ul className="flex items-center gap-1">
+            {navLinks.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative block overflow-hidden rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300 ${
+                      active ? "bg-white/10 text-white" : "text-totto-cream/85 hover:text-white"
+                    }`}
+                  >
+                    {/* Text rolls up on hover: the copy below slides into place */}
+                    <span className="relative block transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-full">
+                      {link.label}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-4 top-full block py-2 text-totto-honey transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-full"
+                    >
+                      {link.label}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Magnetic className="ml-2">
+            <Link
+              href="/#sabores"
+              className="group inline-flex items-center gap-2 rounded-full bg-totto-cream px-5 py-2.5 text-sm font-bold text-totto-red-dark shadow-md transition-colors duration-300 hover:bg-white"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-totto-red opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-totto-red" />
+              </span>
+              Sabores del mes
+            </Link>
+          </Magnetic>
+        </nav>
+
+        {/* MOBILE MENU BUTTON: two bars that cross into an X */}
+        <button
+          onClick={() => setIsMenuOpen((open) => !open)}
+          type="button"
+          className="relative z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-totto-cream transition-colors hover:bg-white/20 lg:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+        >
+          <span
+            className={`absolute h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
+              isMenuOpen ? "rotate-45" : "-translate-y-1"
+            }`}
+          />
+          <span
+            className={`absolute h-0.5 w-5 rounded-full bg-current transition-transform duration-300 ${
+              isMenuOpen ? "-rotate-45" : "translate-y-1"
+            }`}
+          />
+        </button>
+      </div>
+
+      {/* MOBILE NAVIGATION: full-screen sheet with oversized links */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-0 z-50 flex flex-col justify-between bg-[#690d0d] px-6 pb-10 pt-28 transition-[clip-path,visibility] duration-700 ease-[var(--ease-in-out-soft)] lg:hidden ${
+          isMenuOpen
+            ? "visible [clip-path:circle(150%_at_calc(100%-2.75rem)_2.75rem)]"
+            : "invisible [clip-path:circle(0%_at_calc(100%-2.75rem)_2.75rem)]"
+        }`}
+      >
+        <nav aria-label="Menú móvil">
+          <ul className="space-y-2">
+            {navLinks.map((link, i) => (
+              <li key={link.href} className="overflow-hidden">
                 <Link
                   href={link.href}
-                  aria-current={pathname === link.href ? "page" : undefined}
-                  className={`font-semibold transition-colors duration-[var(--duration-base)] relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-totto-cream after:transition-[width] after:duration-[var(--duration-base)] after:ease-[var(--ease-out-soft)] hover:text-white hover:after:w-full ${
-                    pathname === link.href
-                      ? "text-white after:w-full"
-                      : "text-totto-cream/90 after:w-0"
+                  onClick={close}
+                  tabIndex={isMenuOpen ? undefined : -1}
+                  style={{ transitionDelay: isMenuOpen ? `${180 + i * 70}ms` : "0ms" }}
+                  className={`block font-condensed text-5xl font-bold uppercase leading-[1.1] tracking-tight text-totto-cream transition-transform duration-700 ease-[var(--ease-out-soft)] active:text-totto-honey ${
+                    isMenuOpen ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
                   {link.label}
@@ -73,84 +158,23 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          
-          {/* Prominent CTA */}
-          <Link
-            href="/#sabores"
-            className="ml-4 inline-flex items-center justify-center rounded-full bg-totto-cream px-5 py-2.5 text-sm font-semibold text-totto-red-dark shadow-md transition-all duration-200 hover:bg-white hover:scale-105 active:scale-95"
-          >
-            Sabores del Mes
-          </Link>
         </nav>
 
-        {/* MOBILE MENU BUTTON */}
-        <button
-          onClick={toggleMenu}
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg p-2 text-totto-cream hover:bg-white/10 focus:ring-2 focus:ring-totto-cream lg:hidden"
-          aria-controls="mobile-menu"
-          aria-expanded={isMenuOpen}
-          aria-label="Alternar menú de navegación"
+        <div
+          className={`space-y-5 transition-opacity duration-500 ${isMenuOpen ? "opacity-100 delay-500" : "opacity-0"}`}
         >
-          {isMenuOpen ? (
-            /* Close Icon */
-            <svg
-              className="h-6 w-6 transition-transform duration-200"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          ) : (
-            /* Hamburger Icon */
-            <svg
-              className="h-6 w-6 transition-transform duration-200"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth="2"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          )}
-        </button>
-      </div>
-
-      {/* MOBILE NAVIGATION DRAWER */}
-      <div
-        id="mobile-menu"
-        className={`lg:hidden overflow-hidden border-t border-[#520909] transition-all duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] ${
-          isMenuOpen
-            ? "max-h-[320px] opacity-100 py-4 bg-[#690d0d]"
-            : "invisible max-h-0 opacity-0"
-        }`}
-      >
-        <nav className="flex flex-col gap-4 px-6">
-          <ul className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setIsMenuOpen(false)}
-                  className="block font-semibold text-totto-cream/90 hover:text-white transition-colors py-2"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          
-          {/* Prominent CTA Mobile */}
           <Link
             href="/#sabores"
-            onClick={() => setIsMenuOpen(false)}
-            className="mt-2 w-full text-center rounded-full bg-totto-cream px-5 py-3 text-sm font-semibold text-totto-red-dark shadow-md transition-colors hover:bg-white block"
+            onClick={close}
+            tabIndex={isMenuOpen ? undefined : -1}
+            className="block w-full rounded-full bg-totto-cream px-5 py-4 text-center text-base font-bold text-totto-red-dark"
           >
-            Sabores del Mes
+            Sabores del mes
           </Link>
-        </nav>
+          <p className="text-sm text-totto-cream/70">
+            San Borja 1405, Vértiz Narvarte · Lun a Dom 12:00 a 20:00
+          </p>
+        </div>
       </div>
     </header>
   );

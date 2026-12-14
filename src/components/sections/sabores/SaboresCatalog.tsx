@@ -2,19 +2,32 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Sabor, sabores, SaborTipo } from "@/data/sabores";
+import { Sabor, sabores, SaborBase, SaborEtiqueta, SaborGrupo } from "@/data/sabores";
 import FlavorCard from "@/components/ui/FlavorCard";
 
+type Filtro = SaborBase | SaborGrupo | SaborEtiqueta;
+
+const filters: { label: string; value: Filtro }[] = [
+  { label: "Sorbeto", value: "sorbeto" },
+  { label: "Gelato", value: "gelato" },
+  { label: "Sin azúcar", value: "sin-azucar" },
+  { label: "Chocolate", value: "chocolate" },
+  { label: "Frutales", value: "frutales" },
+];
+
+const matches = (s: Sabor, filtro: Filtro) =>
+  [s.base, ...s.grupos, ...s.etiquetas].includes(filtro);
+
 export default function SaboresCatalog() {
-  const [activeFilter, setActiveFilter] = useState<"todos" | SaborTipo>("todos");
+  const [activeFilter, setActiveFilter] = useState<Filtro | null>(null);
   const [selectedSabor, setSelectedSabor] = useState<Sabor | null>(null);
 
   // Derived during render: the list is a pure function of the active filter,
   // so keeping it in state would only add a second render on every change.
-  const filteredSabores =
-    activeFilter === "todos"
-      ? sabores
-      : sabores.filter((s) => s.tipo === activeFilter);
+  // With no filter picked, the whole catalog shows.
+  const filteredSabores = activeFilter
+    ? sabores.filter((s) => matches(s, activeFilter))
+    : sabores;
 
   // Accessibility keyboard close for modal
   useEffect(() => {
@@ -44,14 +57,6 @@ export default function SaboresCatalog() {
     };
   }, [selectedSabor]);
 
-  const filters: { label: string; value: "todos" | SaborTipo }[] = [
-    { label: "Todos", value: "todos" },
-    { label: "Frutas", value: "frutas" },
-    { label: "Cremosos", value: "cremosos" },
-    { label: "Chocolate", value: "chocolate" },
-    { label: "Sin azúcar", value: "sin-azucar" },
-  ];
-
   return (
     <section className="bg-[#fbf7e6] py-20 min-h-screen relative z-10 overflow-hidden">
       {/* Artisanal waffle texture overlay */}
@@ -64,42 +69,44 @@ export default function SaboresCatalog() {
           <span className="text-totto-red font-bold uppercase tracking-widest text-xs">
             Catálogo completo
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-totto-dark font-condensed">
+          <h1 className="text-5xl sm:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-totto-dark font-condensed">
             Nuestros <span className="text-[#8f1f1f]">sabores</span>
           </h1>
           <p className="text-base sm:text-lg text-totto-dark/80 max-w-2xl mx-auto leading-relaxed">
             Elaborados a mano con ingredientes naturales. El catálogo se actualiza con nuevas creaciones cada temporada.
           </p>
 
-          {/* CATEGORIES PILLS EXPLANATION */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-pistachio/5 border-totto-pistachio/20 text-totto-pistachio">
-              <span className="h-1.5 w-1.5 rounded-full bg-totto-pistachio"></span>
-              Gourmet (Sabores Tradicionales Italianos)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-honey/5 border-totto-honey/20 text-totto-honey">
-              <span className="h-1.5 w-1.5 rounded-full bg-totto-honey"></span>
-              Top (Recetas Locales Innovadoras)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-red/5 border-totto-red/20 text-totto-red">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#8f1f1f]"></span>
-              Select (Ediciones Especiales)
-            </span>
-          </div>
+          {/* CATEGORIES PILLS EXPLANATION: only while some flavor has a category */}
+          {sabores.some((s) => s.categoria) && (
+  <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-pistachio/5 border-totto-pistachio/20 text-totto-pistachio">
+                <span className="h-1.5 w-1.5 rounded-full bg-totto-pistachio"></span>
+                Gourmet (Sabores Tradicionales Italianos)
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-honey/5 border-totto-honey/20 text-totto-honey">
+                <span className="h-1.5 w-1.5 rounded-full bg-totto-honey"></span>
+                Top (Recetas Locales Innovadoras)
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border bg-totto-red/5 border-totto-red/20 text-totto-red">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8f1f1f]"></span>
+                Select (Ediciones Especiales)
+              </span>
+            </div>
+          )}
         </div>
 
         {/* FILTERS & COUNTER */}
         <div className="flex flex-col items-center justify-center gap-4 border-b border-totto-dark/5 pb-6 mb-10 w-full text-center">
           {/* Filters Row */}
-          <div className="flex flex-wrap justify-center gap-2" role="tablist" aria-label="Filtros de catálogo">
+          <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Filtros de catálogo">
             {filters.map((filter) => {
               const isSelected = activeFilter === filter.value;
               return (
                 <button
                   key={filter.value}
-                  onClick={() => setActiveFilter(filter.value)}
-                  role="tab"
-                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(isSelected ? null : filter.value)}
+                  type="button"
+                  aria-pressed={isSelected}
                   className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-full border transition-all duration-200 focus:ring-2 focus:ring-totto-red/30 cursor-pointer ${
                     isSelected
                       ? "bg-[#8f1f1f] text-white border-[#8f1f1f] shadow-sm hover:bg-[#7a1a1a]"
@@ -121,7 +128,7 @@ export default function SaboresCatalog() {
         {/* CATALOG GRID */}
         {filteredSabores.length > 0 ? (
           <div
-            key={activeFilter}
+            key={activeFilter ?? "todos"}
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-fade-in"
           >
             {filteredSabores.map((sabor) => (
@@ -187,9 +194,11 @@ export default function SaboresCatalog() {
                 <div className="space-y-4">
                   {/* Category & Status tags */}
                   <div className="flex flex-wrap gap-1.5 items-center">
-                    <span className="text-[9px] font-bold uppercase tracking-wider bg-totto-red/10 text-totto-red border border-totto-red/20 px-2 py-0.5 rounded-md">
-                      {selectedSabor.categoria}
-                    </span>
+                    {selectedSabor.categoria && (
+                      <span className="text-[9px] font-bold uppercase tracking-wider bg-totto-red/10 text-totto-red border border-totto-red/20 px-2 py-0.5 rounded-md">
+                        {selectedSabor.categoria}
+                      </span>
+                    )}
                     {selectedSabor.estado && (
                       <span className="text-[9px] font-bold uppercase tracking-wider bg-totto-dark text-white px-2 py-0.5 rounded-md">
                         {selectedSabor.estado}
@@ -197,7 +206,7 @@ export default function SaboresCatalog() {
                     )}
                   </div>
 
-                  <h2 id="modal-title" className="text-2xl sm:text-3xl font-extrabold text-totto-dark leading-tight">
+                  <h2 id="modal-title" className="font-condensed text-3xl sm:text-4xl font-bold uppercase tracking-tight text-totto-dark leading-tight">
                     {selectedSabor.nombre}
                   </h2>
 
@@ -206,9 +215,9 @@ export default function SaboresCatalog() {
                   </p>
 
                   <div className="pt-2 border-t border-[#F0F0F0] space-y-2">
-                    <span className="text-[11px] font-bold text-totto-dark/50 uppercase tracking-wider block">Ingredientes Completos</span>
+                    <span className="text-[11px] font-bold text-totto-dark/50 uppercase tracking-wider block">Ingredientes</span>
                     <p className="text-xs sm:text-sm text-totto-dark/95 leading-relaxed bg-[#fbf7e6] border border-totto-red/5 p-4 rounded-2xl">
-                      {selectedSabor.ingredientes}
+                      {selectedSabor.ingredientes ?? "Pregúntanos en tienda por los ingredientes y alérgenos de este sabor."}
                     </p>
                   </div>
                 </div>

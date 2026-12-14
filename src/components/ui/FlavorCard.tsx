@@ -53,7 +53,7 @@ export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
       }}
       role="button"
       tabIndex={0}
-      aria-label={`Ver ingredientes de ${sabor.nombre}`}
+      aria-label={`Ver detalle de ${sabor.nombre}`}
       className="group bg-white rounded-3xl p-5 border border-[#E5E5E5] hover:shadow-md hover:border-totto-red/10 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] transition-all duration-[var(--duration-base)] ease-[var(--ease-out-soft)] cursor-pointer flex flex-col justify-between h-full relative"
     >
       <div>
@@ -88,12 +88,14 @@ export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
         {/* Info */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-sans text-lg font-bold text-totto-dark group-hover:text-totto-red transition-colors leading-tight">
+            <h3 className="font-condensed text-2xl font-bold uppercase tracking-tight text-totto-dark group-hover:text-totto-red transition-colors leading-tight">
               {sabor.nombre}
             </h3>
-            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${getCategoryStyles(sabor.categoria)}`}>
-              {sabor.categoria}
-            </span>
+            {sabor.categoria && (
+              <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${getCategoryStyles(sabor.categoria)}`}>
+                {sabor.categoria}
+              </span>
+            )}
           </div>
           <p className="text-xs text-totto-dark/70 line-clamp-3 leading-relaxed">
             {sabor.descripcion}
@@ -104,7 +106,7 @@ export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
       {/* Footer card link */}
       <div className="mt-4 pt-4 border-t border-[#F0F0F0] flex items-center justify-between">
         <span className="text-[10px] font-bold text-totto-red group-hover:underline">
-          Ver ingredientes
+          Ver detalle
         </span>
         <svg className="w-3.5 h-3.5 text-totto-red transform group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />

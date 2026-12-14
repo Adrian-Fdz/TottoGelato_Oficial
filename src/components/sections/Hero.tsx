@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import Link from "@/components/ui/TransitionLink";
+import Magnetic from "@/components/ui/Magnetic";
 
 const heroImage = { alt: "", sizes: "100vw" };
 const { props: desktopImage } = getImageProps({
@@ -20,52 +21,73 @@ const { props: mobileImage } = getImageProps({
 export default function Hero() {
   return (
     <section className="relative flex w-full min-h-[720px] md:min-h-[420px] md:h-[44.25vw] max-h-[720px] items-start md:items-center overflow-hidden border-b border-totto-red/10">
+        <picture className="absolute inset-0 z-0">
+            <source
+              media="(min-width: 48rem)"
+              srcSet={desktopImage.srcSet}
+              sizes={desktopImage.sizes}
+              width={desktopImage.width}
+              height={desktopImage.height}
+            />
+            <img
+              {...mobileImage}
+              alt=""
+              className="h-full w-full object-cover object-center md:object-[right_100%]"
+            />
+          </picture>
 
-      <picture className="absolute inset-0 z-0">
-        <source
-          media="(min-width: 48rem)"
-          srcSet={desktopImage.srcSet}
-          sizes={desktopImage.sizes}
-          width={desktopImage.width}
-          height={desktopImage.height}
-        />
-        <img
-          {...mobileImage}
-          alt=""
-          className="h-full w-full object-cover object-center md:object-[right_100%]"
-        />
-      </picture>
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-16 md:px-8 md:pt-0">
+          <div className="max-w-4xl">
+            <p className="mb-6 flex items-center gap-3 text-sm font-semibold italic tracking-wide text-totto-red-dark md:text-base">
+              <span aria-hidden="true" className="h-px w-10 bg-totto-red-dark/50" />
+              De Florencia a la Narvarte
+            </p>
 
-      <div className="mx-auto max-w-7xl px-6 md:px-8 w-full relative z-10 pt-16 md:pt-0">
-        {/* TEXT CONTENT (Centered on mobile, left-aligned on desktop) */}
-        <div className="max-w-2xl space-y-6 flex flex-col items-center md:items-start text-center md:text-left">
-
-          {/* BRAND PILL (Only desktop) */}
-          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#690d0d]/90 px-4 py-1.5 text-xs font-bold italic tracking-wider text-totto-cream border border-white/20 shadow-md">
-            &quot;De la Florencia a la Narvarte&quot;
-          </span>
-
-          <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white lg:leading-tight drop-shadow-md text-center md:text-left">
-            Gelato artesanal <br />
-            hecho <span className="text-totto-cream bg-[#690d0d]/90 px-3.5 py-1 rounded-2xl border border-white/20 inline-block transform hover:-rotate-1 transition-transform shadow-md">diferente</span>
-          </h1>
-
-          {/* BRAND SUBTITLE (Only desktop) */}
-          <p className="hidden md:block text-lg md:text-xl text-totto-cream max-w-xl drop-shadow-md leading-relaxed">
-            Recetas tradicionales italianas elaboradas diariamente de forma artesanal, con fruta fresca local y sin conservadores artificiales.
-          </p>
-
-          <div className="pt-2">
-            <Link
-              href="/sabores"
-              className="inline-flex items-center justify-center rounded-full bg-[#690d0d] px-8 py-4 text-base font-bold text-totto-cream shadow-lg hover:bg-[#520909] hover:scale-105 active:scale-95 text-center transition-all border border-[#520909]"
+            <h1
+              className="font-condensed text-[clamp(2.35rem,6vw,6rem)] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-totto-dark"
             >
-              Nuestros sabores
-            </Link>
+              <span className="block">Gelato artesanal</span>
+              <span className="mt-[0.1em] block">
+                hecho
+              </span>
+              <span className="mt-[0.06em] block">
+                <span className="inline-block -rotate-2 rounded-3xl bg-[#690d0d] px-[0.36em] pb-[0.08em] pt-[0.14em] tracking-[0.02em] text-totto-cream transition-transform duration-500 hover:rotate-2 hover:scale-105">
+                  diferente
+                </span>
+              </span>
+            </h1>
+
+            <p
+              className="mt-7 hidden max-w-md text-lg leading-relaxed text-totto-dark md:block"
+            >
+              Recetas tradicionales italianas hechas cada día a mano, con fruta fresca local y sin conservadores artificiales.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-2 md:mt-9 md:gap-3">
+              <Magnetic>
+                <Link
+                  href="/sabores"
+                  className="group inline-flex items-center gap-2 rounded-full md:gap-3 bg-[#690d0d] py-2 pl-5 pr-2 text-sm font-bold md:pl-7 md:text-base text-totto-cream shadow-xl shadow-[#690d0d]/25 transition-colors duration-300 hover:bg-[#520909]"
+                >
+                  Nuestros sabores
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-totto-cream text-[#690d0d] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[-45deg]">
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </span>
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link
+                  href="/#encuentranos"
+                  className="inline-flex items-center rounded-full border-2 border-totto-dark/15 bg-white/70 px-5 py-[0.9rem] text-sm font-bold md:px-7 md:text-base text-totto-dark backdrop-blur-sm transition-colors duration-300 hover:border-totto-dark/30 hover:bg-white"
+                >
+                  Cómo llegar
+                </Link>
+              </Magnetic>
+            </div>
           </div>
         </div>
-      </div>
-
-    </section>
+      </section>
   );
 }

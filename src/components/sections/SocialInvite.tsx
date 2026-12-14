@@ -2,9 +2,9 @@ import Image from "next/image";
 
 export default function SocialInvite() {
   const posts = [
-    { src: "/images/sabores/Pistache.webp", tag: "#PistacheSiciliano" },
-    { src: "/images/sabores/ChocolateBelga.webp", tag: "#CacaoBelga" },
-    { src: "/images/sabores/Maracuya.webp", tag: "#MaracuyáFresco" },
+    { src: "/images/helados/catalogo/ferrero.webp", tag: "#Ferrero" },
+    { src: "/images/helados/catalogo/cajeta.webp", tag: "#Cajeta" },
+    { src: "/images/helados/catalogo/maracuya.webp", tag: "#MaracuyáFresco" },
     { src: "/images/local_fachada.webp", tag: "#NuestroLocal" },
     { src: "/images/jj.webp", tag: "#TottoMoments" },
     { src: "/images/GelatoMain.webp", tag: "#GelatoReal" },
