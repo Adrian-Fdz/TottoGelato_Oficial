@@ -37,12 +37,12 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-[background-color,padding] duration-500 ease-[var(--ease-out-soft)] ${
+      className={`sticky top-0 z-50 w-full transition-[background-color,padding] duration-500 ease-(--ease-out-soft) ${
         isScrolled ? "bg-transparent py-2" : "bg-[#690d0d] py-0"
       }`}
     >
       <div
-        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-[var(--ease-out-soft)] ${
+        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-(--ease-out-soft) ${
           isScrolled
             ? "max-w-5xl rounded-full border border-white/10 bg-[#690d0d]/90 px-3 py-2 shadow-xl shadow-black/25 backdrop-blur-md md:px-4 mx-3 sm:mx-4 lg:mx-auto"
             : "max-w-7xl border border-transparent px-6 py-4 md:px-8"
@@ -61,7 +61,7 @@ export default function Header() {
             height={1200}
             loading="eager"
             sizes="(min-width: 768px) 66px, 60px"
-            className="h-10 w-auto transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-rotate-6 group-hover:scale-110 md:h-11"
+            className="h-10 w-auto transition-transform duration-500 ease-(--ease-out-soft) group-hover:-rotate-6 group-hover:scale-110 md:h-11"
           />
         </Link>
 
@@ -80,12 +80,12 @@ export default function Header() {
                     }`}
                   >
                     {/* Text rolls up on hover: the copy below slides into place */}
-                    <span className="relative block transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-full">
+                    <span className="relative block transition-transform duration-500 ease-(--ease-out-soft) group-hover:-translate-y-full">
                       {link.label}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="absolute inset-x-4 top-full block py-2 text-totto-honey transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-full"
+                      className="absolute inset-x-4 top-full block py-2 text-totto-honey transition-transform duration-500 ease-(--ease-out-soft) group-hover:-translate-y-full"
                     >
                       {link.label}
                     </span>
@@ -113,7 +113,7 @@ export default function Header() {
         <button
           onClick={() => setIsMenuOpen((open) => !open)}
           type="button"
-          className="relative z-[60] inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-totto-cream transition-colors hover:bg-white/20 lg:hidden"
+          className="relative z-60 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-totto-cream transition-colors hover:bg-white/20 lg:hidden"
           aria-controls="mobile-menu"
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
@@ -134,7 +134,7 @@ export default function Header() {
       {/* MOBILE NAVIGATION: full-screen sheet with oversized links */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-50 flex flex-col justify-between bg-[#690d0d] px-6 pb-10 pt-28 transition-[clip-path,visibility] duration-700 ease-[var(--ease-in-out-soft)] lg:hidden ${
+        className={`fixed inset-0 z-50 flex flex-col justify-between bg-[#690d0d] px-6 pb-10 pt-28 transition-[clip-path,visibility] duration-700 ease-(--ease-in-out-soft) lg:hidden ${
           isMenuOpen
             ? "visible [clip-path:circle(150%_at_calc(100%-2.75rem)_2.75rem)]"
             : "invisible [clip-path:circle(0%_at_calc(100%-2.75rem)_2.75rem)]"
@@ -149,7 +149,7 @@ export default function Header() {
                   onClick={close}
                   tabIndex={isMenuOpen ? undefined : -1}
                   style={{ transitionDelay: isMenuOpen ? `${180 + i * 70}ms` : "0ms" }}
-                  className={`block font-condensed text-5xl font-bold uppercase leading-[1.1] tracking-tight text-totto-cream transition-transform duration-700 ease-[var(--ease-out-soft)] active:text-totto-honey ${
+                  className={`block font-condensed text-5xl font-bold uppercase leading-[1.1] tracking-tight text-totto-cream transition-transform duration-700 ease-(--ease-out-soft) active:text-totto-honey ${
                     isMenuOpen ? "translate-y-0" : "translate-y-full"
                   }`}
                 >
