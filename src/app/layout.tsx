@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Oswald } from "next/font/google";
 import Header from "@/components/layout/Header";
+import Welcome from "@/components/layout/Welcome";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -83,6 +84,7 @@ export default function RootLayout({
               "if(!r.dataset.revealReady)r.classList.remove('js-reveal')},3000)}catch(e){}",
           }}
         />
+        <Welcome />
         <Header />
         <PageTransition>{children}</PageTransition>
         <Footer />

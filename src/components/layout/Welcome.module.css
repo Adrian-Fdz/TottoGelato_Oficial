@@ -1,0 +1,58 @@
+.stage:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #8d2727, #690d0d 72%);
+  animation: unveil 1.5s ease-in-out both;
+}
+
+.emblem {
+  width: min(72vw, 340px, 70svh);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  animation: arrive 320ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.emblem svg { width: 100%; }
+.logo { width: 78px; aspect-ratio: 3 / 2; }
+.stage:not([hidden]) .logo { background: url("/images/totto-welcome.webp") center / contain no-repeat; }
+
+.pup, .cone, .spark, .tongue { transform-box: fill-box; }
+.pup { transform-origin: 45% 90%; animation: sniff 1.2s ease-in-out both; }
+.tongue { transform-origin: left center; animation: lick 1.2s ease-in-out both; }
+.cone { transform-origin: 60% 85%; animation: wobble 1.2s ease-in-out both; }
+.spark { transform-origin: center; animation: sparkle 1.2s ease-in-out both; }
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sniff {
+  0%, 30%, 100% { transform: none; }
+  57%, 70% { transform: translate(5px, -2px) rotate(3deg); }
+}
+@keyframes lick {
+  0%, 42%, 87%, 100% { transform: scaleX(0); }
+  60%, 70% { transform: scaleX(1); }
+}
+@keyframes wobble {
+  0%, 53%, 100% { transform: none; }
+  67% { transform: rotate(8deg); }
+  83% { transform: rotate(-3deg); }
+}
+@keyframes sparkle {
+  0%, 50% { opacity: 0; transform: scale(.4); }
+  68% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes unveil {
+  0%, 76% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage:not([hidden]) { display: none; }
+}
