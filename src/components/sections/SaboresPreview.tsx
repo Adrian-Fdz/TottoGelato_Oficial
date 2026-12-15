@@ -79,12 +79,18 @@ export default function SaboresPreview() {
                   open ? "h-[460px] md:h-auto md:flex-[3.4]" : "h-24 md:h-auto md:flex-1"
                 }`}
               >
+                {/*
+                  The photo keeps the size of an open slice at all times and the
+                  slice only clips it. With `fill` it was resized and redrawn on
+                  every frame of the open/close animation.
+                */}
                 <Image
                   src={f.img}
                   alt={`Gelato de ${f.name} de Totto Gelato`}
-                  fill
-                  sizes="(min-width: 768px) 55vw, 100vw"
-                  className={`object-cover transition-[transform,filter] duration-1000 ease-[var(--ease-out-soft)] ${
+                  width={900}
+                  height={900}
+                  sizes="(min-width: 768px) 680px, 100vw"
+                  className={`absolute left-0 top-1/2 h-[460px] w-full max-w-none -translate-y-1/2 object-cover transition-[scale,filter] duration-1000 ease-(--ease-out-soft) md:left-1/2 md:top-0 md:h-full md:w-[calc((min(100vw,80rem)-6.25rem)*0.54)] md:-translate-x-1/2 md:translate-y-0 ${
                     open ? "scale-100 saturate-100" : "scale-125 saturate-50"
                   }`}
                 />
@@ -121,7 +127,7 @@ export default function SaboresPreview() {
 
                 {/* Expanded content */}
                 <div
-                  className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 transition-all duration-500 md:p-10 ${
+                  className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 transition-[opacity,translate] duration-500 md:p-10 ${
                     open ? "translate-y-0 opacity-100 delay-300" : "translate-y-6 opacity-0"
                   }`}
                 >

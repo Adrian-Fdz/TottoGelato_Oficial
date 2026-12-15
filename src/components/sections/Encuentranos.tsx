@@ -68,7 +68,7 @@ export default function Encuentranos() {
               allowFullScreen={true}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full grayscale-[15%] opacity-95 hover:opacity-100 transition-opacity duration-300"
+              className="w-full h-full"
             ></iframe>
           </div>
 

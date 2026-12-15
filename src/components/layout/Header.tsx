@@ -42,9 +42,9 @@ export default function Header() {
       }`}
     >
       <div
-        className={`relative mx-auto flex items-center justify-between transition-all duration-500 ease-(--ease-out-soft) ${
+        className={`relative mx-auto flex items-center justify-between transition-[max-width,padding,margin,border-radius,background-color,border-color,box-shadow] duration-500 ease-(--ease-out-soft) ${
           isScrolled
-            ? "max-w-5xl rounded-full border border-white/10 bg-[#690d0d]/90 px-3 py-2 shadow-xl shadow-black/25 backdrop-blur-md md:px-4 mx-3 sm:mx-4 lg:mx-auto"
+            ? "max-w-5xl rounded-full border border-white/10 bg-[#690d0d]/95 px-3 py-2 shadow-xl shadow-black/25 md:px-4 mx-3 sm:mx-4 lg:mx-auto"
             : "max-w-7xl border border-transparent px-6 py-4 md:px-8"
         }`}
       >
@@ -100,10 +100,8 @@ export default function Header() {
               href="/#sabores"
               className="group inline-flex items-center gap-2 rounded-full bg-totto-cream px-5 py-2.5 text-sm font-bold text-totto-red-dark shadow-md transition-colors duration-300 hover:bg-white"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-totto-red opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-totto-red" />
-              </span>
+              {/* Static on purpose: a pulsing dot in the sticky header cost a third of the frame rate. */}
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-totto-red" />
               Sabores del mes
             </Link>
           </Magnetic>

@@ -20,7 +20,7 @@ const { props: mobileImage } = getImageProps({
 
 export default function Hero() {
   return (
-    <section className="relative flex w-full min-h-[720px] md:min-h-[420px] md:h-[44.25vw] max-h-[720px] items-start md:items-center overflow-hidden border-b border-totto-red/10">
+    <section className="relative flex w-full min-h-[720px] md:min-h-[420px] md:h-[min(44.25vw,calc(100svh-4.875rem))] max-h-[720px] items-start md:items-center overflow-hidden border-b border-totto-red/10">
         <picture className="absolute inset-0 z-0">
             <source
               media="(min-width: 48rem)"
@@ -38,13 +38,13 @@ export default function Hero() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-16 md:px-8 md:pt-0">
           <div className="max-w-4xl">
-            <p className="mb-6 flex items-center gap-3 text-sm font-semibold italic tracking-wide text-totto-red-dark md:text-base">
+            <p className="mb-6 flex items-center md:mb-[clamp(0.75rem,3svh,1.5rem)] gap-3 text-sm font-semibold italic tracking-wide text-totto-red-dark md:text-base">
               <span aria-hidden="true" className="h-px w-10 bg-totto-red-dark/50" />
               De Florencia a la Narvarte
             </p>
 
             <h1
-              className="font-condensed text-[clamp(2.35rem,6vw,6rem)] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-totto-dark"
+              className="font-condensed text-[clamp(2.35rem,6vw,6rem)] md:text-[clamp(2.35rem,min(6vw,11.5svh),6rem)] font-bold uppercase leading-[0.92] tracking-[-0.02em] text-totto-dark"
             >
               <span className="block">Gelato artesanal</span>
               <span className="mt-[0.1em] block">
@@ -58,12 +58,12 @@ export default function Hero() {
             </h1>
 
             <p
-              className="mt-7 hidden max-w-md text-lg leading-relaxed text-totto-dark md:block"
+              className="mt-7 hidden max-w-md text-lg leading-relaxed text-totto-dark md:mt-[clamp(0.75rem,3svh,1.75rem)] md:block"
             >
               Recetas tradicionales italianas hechas cada día a mano, con fruta fresca local y sin conservadores artificiales.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-2 md:mt-9 md:gap-3">
+            <div className="mt-7 flex flex-wrap items-center gap-2 md:mt-[clamp(0.875rem,4svh,2.25rem)] md:gap-3">
               <Magnetic>
                 <Link
                   href="/sabores"
