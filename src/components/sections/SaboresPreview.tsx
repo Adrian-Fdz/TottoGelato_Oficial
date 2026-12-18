@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "@/components/ui/TransitionLink";
 import Magnetic from "@/components/ui/Magnetic";
 import { sabores } from "@/data/sabores";
+import styles from "./SaboresPreview.module.css";
 
 const flavors = [
   {
@@ -68,90 +69,86 @@ export default function SaboresPreview() {
           </p>
         </div>
 
-        <div className="flex h-auto flex-col gap-3 md:h-[600px] md:flex-row" data-reveal="fade">
+        <div className={styles.stage} data-reveal="fade">
           {flavors.map((f, i) => {
             const open = i === active;
             return (
               <article
                 key={f.name}
-                onMouseEnter={() => setActive(i)}
-                className={`group relative overflow-hidden rounded-[2rem] bg-totto-dark transition-[flex-grow,height] duration-700 ease-[var(--ease-out-soft)] ${
-                  open ? "h-[460px] md:h-auto md:flex-[3.4]" : "h-24 md:h-auto md:flex-1"
-                }`}
+                className={styles.slice}
+                style={{ "--i": i, "--after": i > active ? 1 : 0, "--open": open ? 1 : 0 } as CSSProperties}
               >
-                {/*
-                  The photo keeps the size of an open slice at all times and the
-                  slice only clips it. With `fill` it was resized and redrawn on
-                  every frame of the open/close animation.
-                */}
-                <Image
-                  src={f.img}
-                  alt={`Gelato de ${f.name} de Totto Gelato`}
-                  width={900}
-                  height={900}
-                  sizes="(min-width: 768px) 680px, 100vw"
-                  className={`absolute left-0 top-1/2 h-[460px] w-full max-w-none -translate-y-1/2 object-cover transition-[scale,filter] duration-1000 ease-(--ease-out-soft) md:left-1/2 md:top-0 md:h-full md:w-[calc((min(100vw,80rem)-6.25rem)*0.54)] md:-translate-x-1/2 md:translate-y-0 ${
-                    open ? "scale-100 saturate-100" : "scale-125 saturate-50"
-                  }`}
-                />
-                <div
-                  className={`absolute inset-0 transition-opacity duration-700 ${
-                    open
-                      ? "bg-gradient-to-t from-black/75 via-black/10 to-transparent"
-                      : "bg-black/45"
-                  }`}
-                />
+                <div className={styles.window}>
+                  <div onMouseEnter={() => setActive(i)} className={`group overflow-hidden bg-totto-dark ${styles.content}`}>
+                    <Image
+                      src={f.img}
+                      alt={`Gelato de ${f.name} de Totto Gelato`}
+                      fill
+                      sizes="(min-width: 768px) 680px, 100vw"
+                      className={`object-cover transition-[scale,filter] duration-1000 ease-(--ease-out-soft) ${
+                        open ? "scale-100 saturate-100" : "scale-125 saturate-50"
+                      }`}
+                    />
+                    <div
+                      className={`absolute inset-0 transition-opacity duration-700 ${
+                        open
+                          ? "bg-gradient-to-t from-black/75 via-black/10 to-transparent"
+                          : "bg-black/45"
+                      }`}
+                    />
 
-                {/* Toggle covering the slice (keyboard and touch) */}
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  aria-expanded={open}
-                  aria-label={`Ver ${f.name}`}
-                  data-cursor={open ? undefined : "Destapar"}
-                  className="absolute inset-0 z-10"
-                />
+                    {/* Toggle covering the slice (keyboard and touch) */}
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      onFocus={() => setActive(i)}
+                      aria-expanded={open}
+                      aria-label={`Ver ${f.name}`}
+                      data-cursor={open ? undefined : "Destapar"}
+                      className="absolute inset-0 z-10"
+                    />
 
-                {/* Collapsed label */}
-                <div
-                  className={`pointer-events-none absolute inset-0 flex items-center justify-between px-6 transition-opacity duration-300 md:flex-col md:justify-end md:px-0 md:pb-8 ${
-                    open ? "opacity-0" : "opacity-100 delay-300"
-                  }`}
-                >
-                  <span className="font-condensed text-2xl font-bold uppercase tracking-tight text-totto-cream md:rotate-180 md:text-3xl md:[writing-mode:vertical-rl]">
-                    {f.name}
-                  </span>
-                  <span className="h-3 w-3 rounded-full md:mt-4" style={{ backgroundColor: f.accent }} />
+                    {/* Collapsed label */}
+                    <div
+                      className={`pointer-events-none absolute inset-0 flex items-center justify-between px-6 transition-opacity duration-300 md:flex-col md:justify-end md:px-0 md:pb-8 ${
+                        open ? "opacity-0" : "opacity-100 delay-300"
+                      }`}
+                    >
+                      <span className="font-condensed text-2xl font-bold uppercase tracking-tight text-totto-cream md:rotate-180 md:text-3xl md:[writing-mode:vertical-rl]">
+                        {f.name}
+                      </span>
+                      <span className="h-3 w-3 rounded-full md:mt-4" style={{ backgroundColor: f.accent }} />
+                    </div>
+
+                    {/* Expanded content */}
+                    <div
+                      className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 transition-[opacity,translate] duration-500 md:p-10 ${
+                        open ? "translate-y-0 opacity-100 delay-300" : "translate-y-6 opacity-0"
+                      }`}
+                    >
+                      <span
+                        className="inline-flex rounded-full px-3 py-1 text-xs font-bold text-white"
+                        style={{ backgroundColor: f.accent }}
+                      >
+                        {f.tag}
+                      </span>
+                      <h3 className="mt-4 max-w-lg font-condensed text-4xl font-bold uppercase leading-none tracking-tight text-white md:text-6xl">
+                        {f.name}
+                      </h3>
+                      <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85 md:text-base">{f.desc}</p>
+                    </div>
+
+                    {/* Index counter, top right */}
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute right-6 top-6 z-20 font-condensed text-lg font-bold text-white/70 transition-opacity duration-500 ${
+                        open ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {i + 1}/{flavors.length}
+                    </span>
+                  </div>
                 </div>
-
-                {/* Expanded content */}
-                <div
-                  className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 p-6 transition-[opacity,translate] duration-500 md:p-10 ${
-                    open ? "translate-y-0 opacity-100 delay-300" : "translate-y-6 opacity-0"
-                  }`}
-                >
-                  <span
-                    className="inline-flex rounded-full px-3 py-1 text-xs font-bold text-white"
-                    style={{ backgroundColor: f.accent }}
-                  >
-                    {f.tag}
-                  </span>
-                  <h3 className="mt-4 max-w-lg font-condensed text-4xl font-bold uppercase leading-none tracking-tight text-white md:text-6xl">
-                    {f.name}
-                  </h3>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-white/85 md:text-base">{f.desc}</p>
-                </div>
-
-                {/* Index counter, top right */}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute right-6 top-6 z-20 font-condensed text-lg font-bold text-white/70 transition-opacity duration-500 ${
-                    open ? "opacity-100" : "opacity-0"
-                  }`}
-                >
-                  {i + 1}/{flavors.length}
-                </span>
               </article>
             );
           })}

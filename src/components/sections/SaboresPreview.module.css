@@ -1,0 +1,86 @@
+/*
+  Accordion made of slides instead of resizes. Every slice always has the size
+  of an open one; opening a flavor only moves layers, so the browser does not
+  recalculate the layout on each frame.
+
+  Three layers per slice:
+    .slice   places the slice and clips its leading edge
+    .window  slides inside it and clips the trailing edge
+    .content slides back halfway, so it stays centered in what is visible
+
+  --i      position of the slice (0 to 3)
+  --after  1 when the slice sits after the open one
+  --open   1 when the slice is the open one
+*/
+
+/* Phones: the slices stack vertically. */
+.stage {
+  position: relative;
+  container-type: inline-size;
+  height: 784px; /* 460 open + 3 x 96 closed + 3 x 12 gap */
+}
+
+.slice,
+.window,
+.content {
+  height: 100%;
+  border-radius: 2rem;
+  transition: translate 700ms var(--ease-out-soft);
+}
+
+.slice,
+.window {
+  overflow: hidden;
+}
+
+.slice {
+  --extra: 364px; /* open size minus closed size */
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 460px;
+  translate: 0 calc(var(--i) * 108px + var(--after) * var(--extra));
+  pointer-events: none;
+}
+
+.window {
+  translate: 0 calc((var(--open) - 1) * 364px);
+}
+
+.content {
+  position: relative;
+  translate: 0 calc((1 - var(--open)) * 182px);
+  pointer-events: auto;
+}
+
+/* Desktop: side by side, the open one 3.4 times wider than the others. */
+@media (min-width: 48rem) {
+  .stage {
+    height: 600px;
+  }
+
+  .slice {
+    --closed: calc((100cqw - 36px) / 6.4);
+    --size: calc(var(--closed) * 3.4);
+    --extra: calc(var(--size) - var(--closed));
+    width: var(--size);
+    height: 100%;
+    translate: calc(var(--i) * (var(--closed) + 12px) + var(--after) * var(--extra)) 0;
+  }
+
+  .window {
+    translate: calc((var(--open) - 1) * var(--extra)) 0;
+  }
+
+  .content {
+    translate: calc((1 - var(--open)) * var(--extra) / 2) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slice,
+  .window,
+  .content {
+    transition: none;
+  }
+}
