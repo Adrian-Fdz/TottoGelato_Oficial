@@ -12,6 +12,7 @@ const pasos = [
     title: "Selección de ingredientes",
     desc: "Buscamos frutas frescas de temporada mexicana y materias primas de origen como el pistache siciliano.",
     img: "/images/proceso_ingredientes.webp",
+    imgAlt: "Mango, maracuyá y pistaches en un tazón sobre una mesa de cocina",
     tone: "bg-white",
     chip: "bg-totto-pistachio/15 text-totto-pistachio",
     detail: "Fruta de temporada",
@@ -21,6 +22,7 @@ const pasos = [
     title: "Mezcla sin aditivos",
     desc: "Combinamos todo a mano sin bases industriales, estabilizantes químicos ni saborizantes artificiales.",
     img: "/images/proceso_mezcla.webp",
+    imgAlt: "Manos mezclando a mano gelato de fresa con un batidor en un tazón de acero",
     tone: "bg-[#f1f6ef]",
     chip: "bg-totto-red/10 text-totto-red",
     detail: "Cero bases industriales",
@@ -30,6 +32,7 @@ const pasos = [
     title: "Maduración en frío",
     desc: "Reposo controlado a baja temperatura durante 12 a 24 horas para potenciar la intensidad del sabor real.",
     img: "/images/proceso_maduracion.webp",
+    imgAlt: "Tanque de acero inoxidable en una cámara fría durante la maduración del gelato",
     tone: "bg-[#f5eed3]",
     chip: "bg-totto-hazelnut/15 text-totto-hazelnut",
     detail: "12 a 24 horas",
@@ -39,6 +42,7 @@ const pasos = [
     title: "Resultado cremoso",
     desc: "Mantecamos lentamente inyectando el mínimo de aire para lograr la densidad y textura italiana perfecta.",
     img: "/images/proceso_mantecacion.webp",
+    imgAlt: "Gelato de pistache saliendo de la mantecadora",
     tone: "bg-[#fbe9cf]",
     chip: "bg-totto-honey/20 text-[#9a6418]",
     detail: "Mantecación lenta",
@@ -151,7 +155,7 @@ export default function Proceso() {
                   <Image
                     data-step-img
                     src={paso.img}
-                    alt={paso.title}
+                    alt={paso.imgAlt}
                     fill
                     sizes="(min-width: 1024px) 28vw, (min-width: 768px) 45vw, 90vw"
                     className="object-cover"

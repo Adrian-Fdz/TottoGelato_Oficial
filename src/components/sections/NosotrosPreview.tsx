@@ -221,6 +221,7 @@ export default function NosotrosPreview() {
           </p>
 
           <div className="mt-10 grid gap-6 text-sm leading-relaxed text-totto-dark/70 sm:grid-cols-2 md:text-base" data-reveal>
+            {/* TODO: validar el claim "sin conservadores" antes de seguir publicandolo. */}
             <p>
               Como nuestro fiel compañero, creemos que el gelato debe ser honesto y transparente: cada receta se hace desde cero en lotes pequeños, con fruta de temporada y sin bases industriales, saborizantes artificiales ni conservadores.
             </p>

@@ -2,15 +2,15 @@ import Image from "next/image";
 
 export default function SocialInvite() {
   const posts = [
-    { src: "/images/helados/catalogo/ferrero.webp", tag: "#Ferrero" },
-    { src: "/images/helados/catalogo/cajeta.webp", tag: "#Cajeta" },
-    { src: "/images/helados/catalogo/maracuya.webp", tag: "#MaracuyáFresco" },
-    { src: "/images/local_fachada.webp", tag: "#NuestroLocal" },
-    { src: "/images/jj.webp", tag: "#TottoMoments" },
-    { src: "/images/GelatoMain.webp", tag: "#GelatoReal" },
-    { src: "/images/local_interior.webp", tag: "#LaVitrina" },
-    { src: "/images/local_gelato_detail.webp", tag: "#Artesanal" },
-    { src: "/images/nosotros_hero_gelato.webp", tag: "#Cremosidad" },
+    { src: "/images/helados/catalogo/ferrero.webp", tag: "#Ferrero", alt: "Gelato de Ferrero en vaso de Totto Gelato" },
+    { src: "/images/helados/catalogo/cajeta.webp", tag: "#Cajeta", alt: "Gelato de Cajeta en vaso de Totto Gelato" },
+    { src: "/images/helados/catalogo/maracuya.webp", tag: "#MaracuyáFresco", alt: "Gelato de Maracuyá en vaso de Totto Gelato" },
+    { src: "/images/local_fachada.webp", tag: "#NuestroLocal", alt: "Fachada de la gelatería Totto Gelato en la Narvarte" },
+    { src: "/images/helados/catalogo/unicornio.webp", tag: "#TottoMoments", alt: "Gelato de Unicornio azul y rosa en vaso de Totto Gelato" },
+    { src: "/images/helados/catalogo/stracciatella.webp", tag: "#GelatoReal", alt: "Gelato de Stracciatella en vaso de Totto Gelato" },
+    { src: "/images/local_interior.webp", tag: "#LaVitrina", alt: "Interior de Totto Gelato con la vitrina de gelatos" },
+    { src: "/images/local_gelato_detail.webp", tag: "#Artesanal", alt: "Copa de gelato con bolas de pistache y chocolate y una oblea" },
+    { src: "/images/nosotros_hero_gelato.webp", tag: "#Cremosidad", alt: "Copa de gelato de vainilla y frutos rojos con oblea y cuchara" },
   ];
 
   return (
@@ -158,7 +158,7 @@ export default function SocialInvite() {
                       <div key={idx} className="aspect-square relative overflow-hidden group/post bg-gray-200">
                         <Image
                           src={post.src}
-                          alt={post.tag}
+                          alt={post.alt}
                           fill
                           className="object-cover transition-transform duration-500 group-hover/post:scale-110"
                           sizes="120px"
@@ -217,7 +217,7 @@ export default function SocialInvite() {
                     >
                       <Image
                         src={post.src}
-                        alt={duplicate ? "" : post.tag}
+                        alt={duplicate ? "" : post.alt}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-110"
                         sizes="(min-width: 640px) 144px, 112px"

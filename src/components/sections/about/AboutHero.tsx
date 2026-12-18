@@ -62,6 +62,7 @@ export default function AboutHero() {
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-bold text-xs sm:text-sm text-totto-cream leading-tight">Ingredientes naturales</h4>
+                  {/* TODO: validar el claim "sin conservadores" antes de seguir publicandolo. */}
                   <p className="text-[10px] sm:text-[11px] text-totto-cream/75 leading-snug">Seleccionados con cuidado y sin conservadores.</p>
                 </div>
               </div>

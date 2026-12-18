@@ -41,7 +41,7 @@ export default function MisionVisionValores() {
           <div className="relative w-full aspect-[16/10] overflow-hidden bg-totto-red/5">
             <Image
               src="/images/nosotros_hero_gelato.webp"
-              alt="Vaso de gelato cremoso Totto Gelato"
+              alt="Copa de gelato de vainilla y frutos rojos con oblea y cuchara en la gelatería"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(min-width: 1024px) 40vw, 100vw"

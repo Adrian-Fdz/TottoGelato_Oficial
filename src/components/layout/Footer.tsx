@@ -7,7 +7,7 @@ import { scrollToTop } from "@/components/ui/SmoothScroll";
 
 export default function Footer() {
   const [isOpen, setIsOpen] = useState(false);
-  const [statusMessage, setStatusMessage] = useState("Cargando horario...");
+  const [statusMessage, setStatusMessage] = useState("Lun a Dom · 12:00 a 20:00");
   const [email, setEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [showScrollTop, setShowScrollTop] = useState(false);

@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { siteOpenGraph } from "@/lib/site";
 import AboutHero from "@/components/sections/about/AboutHero";
 import Historia from "@/components/sections/about/Historia";
 import MetodoArtesanal from "@/components/sections/about/MetodoArtesanal";
 import MisionVisionValores from "@/components/sections/about/MisionVisionValores";
 import AboutCTA from "@/components/sections/about/AboutCTA";
 
+const title = "Nosotros | Totto Gelato";
+const description = "Conoce nuestra historia de Florencia a la Narvarte, nuestra filosofía y nuestro método artesanal de elaboración de gelato.";
+
 export const metadata: Metadata = {
-  title: "Nosotros | Totto Gelato",
-  description: "Conoce nuestra historia de Florencia a la Narvarte, nuestra filosofía y nuestro método artesanal de elaboración de gelato.",
+  title,
+  description,
+  alternates: { canonical: "/nosotros" },
+  openGraph: { ...siteOpenGraph, url: "/nosotros", title, description },
 };
 
 export default function NosotrosPage() {

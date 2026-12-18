@@ -6,7 +6,8 @@ import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import { siteUrl } from "@/lib/site";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { siteUrl, siteOpenGraph } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -31,14 +32,12 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: "Descubre el auténtico gelato artesanal en CDMX. Sabores únicos hechos con ingredientes frescos y pasión. Visítanos en nuestra tienda física o contáctanos.",
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
-    locale: "es_MX",
-    siteName: "Totto Gelato",
+    ...siteOpenGraph,
     url: "/",
     title: "Totto Gelato | Gelatería Artesanal en CDMX",
     description: "Gelato artesanal elaborado en lotes pequeños con frutas frescas e ingredientes de Italia. Vértiz Narvarte, CDMX.",
-    images: [{ url: shareImage, width: 1200, height: 630, alt: "Totto Gelato" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -88,6 +87,7 @@ export default function RootLayout({
         <Header />
         <PageTransition>{children}</PageTransition>
         <Footer />
+        <WhatsAppButton />
         <ScrollReveal />
         <SmoothScroll />
         <script
@@ -132,7 +132,12 @@ export default function RootLayout({
               ],
               "sameAs": [
                 "https://www.instagram.com/totto.gelato/"
-              ]
+              ],
+              "aggregateRating": {
+                "@type": "AggregateRating",
+                "ratingValue": "4.7",
+                "reviewCount": "175"
+              }
             })
           }}
         />

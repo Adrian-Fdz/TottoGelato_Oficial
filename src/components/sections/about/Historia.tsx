@@ -60,7 +60,7 @@ export default function Historia() {
             <div className="absolute -bottom-8 -left-10 w-48 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-[#fbf7e6] hidden sm:block group/detail">
               <Image
                 src="/images/local_gelato_detail.webp"
-                alt="Detalle de Gelato Artesanal"
+                alt="Copa de gelato con bolas de pistache y chocolate y una oblea sobre un mostrador de mármol"
                 fill
                 className="object-cover transition-transform duration-700 group-hover/detail:scale-110"
                 sizes="192px"

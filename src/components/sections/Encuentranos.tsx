@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 
 export default function Encuentranos() {
   const [isOpen, setIsOpen] = useState(false);
-  const [statusMessage, setStatusMessage] = useState("Cargando horario...");
+  const [statusMessage, setStatusMessage] = useState("Lun a Dom · 12:00 a 20:00");
 
   useEffect(() => {
     const checkStatus = () => {
@@ -240,7 +240,7 @@ export default function Encuentranos() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 z-10"></div>
               <Image
                 src="/images/local_gelato_detail.webp"
-                alt="Detalle de Gelato en Copa"
+                alt="Copa de gelato con bolas de pistache y chocolate y una oblea sobre un mostrador de mármol"
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"
                 className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"

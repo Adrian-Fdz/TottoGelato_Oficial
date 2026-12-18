@@ -10,6 +10,7 @@ interface Phase {
   subtitle: string;
   description: string;
   image: string;
+  imageAlt: string;
   badge: string;
   highlight1: string;
   highlight2: string;
@@ -24,9 +25,11 @@ const phases: Phase[] = [
     phaseNumber: "01",
     title: "Pureza de Ingredientes",
     subtitle: "Fase 1: La Selección",
+    // TODO: validar el claim "sin conservadores" antes de seguir publicandolo.
     description:
       "Utilizamos frutas frescas mexicanas directo de mercados locales en su punto perfecto de maduración. Para los sabores clásicos tradicionales, importamos ingredientes de origen como el pistache de Sicilia o cacao de alta selección. No agregamos saborizantes artificiales, colorantes ni conservadores.",
     image: "/images/proceso_ingredientes.webp",
+    imageAlt: "Mango, maracuyá y pistaches en un tazón sobre una mesa de cocina",
     badge: "Insumos 100% naturales",
     highlight1: "Cero aditivos",
     highlight2: "Origen certificado",
@@ -44,6 +47,7 @@ const phases: Phase[] = [
     description:
       "Cada sabor es una fórmula matemática única. Equilibramos minuciosamente los sólidos lácteos, grasas y azúcares naturales para lograr un punto de congelación óptimo. Esto nos permite obtener una cremosidad excepcional sin utilizar estabilizantes químicos ni espesantes artificiales.",
     image: "/images/proceso_mezcla.webp",
+    imageAlt: "Manos mezclando a mano gelato de fresa con un batidor en un tazón de acero",
     badge: "Formulación artesanal",
     highlight1: "Receta propia",
     highlight2: "Balance de sólidos",
@@ -61,6 +65,7 @@ const phases: Phase[] = [
     description:
       "Nuestras bases pasteurizadas reposan de 12 a 24 horas a 4°C. Este reposo en frío permite que las proteínas de la leche se hidraten y que los aromas naturales de los ingredientes se infundan de manera profunda y homogénea, logrando un sabor mucho más complejo y persistente.",
     image: "/images/proceso_maduracion.webp",
+    imageAlt: "Tanque de acero inoxidable en una cámara fría durante la maduración del gelato",
     badge: "Reposo lento a 4°C",
     highlight1: "Hidratación óptima",
     highlight2: "Sabor complejo",
@@ -78,6 +83,7 @@ const phases: Phase[] = [
     description:
       "Congelamos la mezcla mientras se bate lentamente en nuestra mantecadora italiana de última generación. Al girar despacio, inyectamos menos del 30% de aire (overrun) a diferencia del helado comercial que lleva hasta 80%. El resultado es un gelato extremadamente denso, sedoso y con un sabor intenso.",
     image: "/images/proceso_mantecacion.webp",
+    imageAlt: "Gelato de pistache saliendo de la mantecadora",
     badge: "Mantecación lenta",
     highlight1: "Aire inferior al 30%",
     highlight2: "Sedosidad y densidad",
@@ -282,7 +288,7 @@ export default function MetodoArtesanal() {
               <div className="aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border border-totto-red/10 relative group bg-white/40">
                 <Image
                   src={activePhase.image}
-                  alt={activePhase.title}
+                  alt={activePhase.imageAlt}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(min-width: 1024px) 40vw, 100vw"

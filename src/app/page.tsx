@@ -1,6 +1,7 @@
 import Hero from "@/components/sections/Hero";
 import AnnouncementTicker from "@/components/sections/AnnouncementTicker";
 import SaboresPreview from "@/components/sections/SaboresPreview";
+import Precios from "@/components/sections/Precios";
 import Proceso from "@/components/sections/Proceso";
 import NosotrosPreview from "@/components/sections/NosotrosPreview";
 import Testimonios from "@/components/sections/Testimonios";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <AnnouncementTicker />
       <SaboresPreview />
+      <Precios />
       <Proceso />
       <NosotrosPreview />
       <Testimonios />
