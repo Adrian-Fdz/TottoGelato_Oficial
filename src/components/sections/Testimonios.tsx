@@ -181,6 +181,7 @@ export default function Testimonios() {
 
           {/* LEFT: Large Quote Card */}
           <div className="lg:col-span-7 relative">
+            <span aria-hidden="true" data-totto="sit" className="right-[16%] bottom-full max-w-16 lg:max-w-20" />
             {/* Giant decorative quote mark */}
             <div className="absolute -top-8 -left-2 text-totto-red/[0.07] text-[180px] md:text-[240px] leading-none font-serif select-none pointer-events-none z-0">
               &ldquo;

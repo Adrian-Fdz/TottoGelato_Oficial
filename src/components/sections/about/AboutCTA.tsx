@@ -4,6 +4,7 @@ import Image from "next/image";
 export default function AboutCTA() {
   return (
     <section className="snap-section mx-auto max-w-5xl px-6 md:px-8 pt-10 text-center md:text-left relative z-10">
+      <span aria-hidden="true" data-totto="wave" className="bottom-[calc(100%-2.5rem)] left-[18%]" />
       <div className="bg-gradient-to-br from-[#690d0d] via-[#5c0b0b] to-[#3a0606] text-totto-cream rounded-[2.5rem] p-8 md:p-12 border border-[#520909] shadow-2xl relative overflow-hidden group">
         
         {/* Background Texture & Light effect */}

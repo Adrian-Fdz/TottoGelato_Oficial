@@ -81,7 +81,8 @@ export default function Galeria() {
         </div>
 
         {/* Dual Marquee Container */}
-        <div className="space-y-4">
+        <div className="relative space-y-4">
+          <span aria-hidden="true" data-totto="play" className="bottom-[calc(100%-1rem)] left-[18%] m-0 max-w-24" />
 
           {/* Row 1: Top Row - Taller - Scrolls Left */}
           <div data-marquee className="marquee-viewport w-full select-none relative py-4" role="region" aria-label="Fotos del taller" tabIndex={0}>

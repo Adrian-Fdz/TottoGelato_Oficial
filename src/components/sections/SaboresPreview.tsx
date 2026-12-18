@@ -70,6 +70,7 @@ export default function SaboresPreview() {
         </div>
 
         <div className={styles.stage} data-reveal="fade">
+          <span aria-hidden="true" data-totto="sniff" className="bottom-full right-[16%] max-w-16 md:max-w-24" />
           {flavors.map((f, i) => {
             const open = i === active;
             return (
@@ -154,7 +155,8 @@ export default function SaboresPreview() {
           })}
         </div>
 
-        <div className="mt-14 flex justify-center" data-reveal>
+        <div className="relative mt-14 flex justify-center" data-reveal>
+          <span aria-hidden="true" data-totto="sit" className="top-full left-[12%] md:top-auto md:bottom-0 md:right-[calc(50%+9rem)] md:left-auto" />
           <Magnetic>
             <Link
               href="/sabores"

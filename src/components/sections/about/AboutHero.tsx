@@ -41,6 +41,7 @@ export default function AboutHero() {
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight font-condensed text-white leading-[1.1]">
               De Florencia a la Narvarte
+              <span aria-hidden="true" data-totto="wave" className="-top-6 right-[12%] max-w-16 lg:right-[48%] lg:max-w-20" />
             </h1>
 
             <p className="text-sm sm:text-base text-totto-cream/80 leading-relaxed max-w-2xl">
@@ -128,6 +129,7 @@ export default function AboutHero() {
                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 80vw"
               />
               {/* Subtle dark overlay gradient at the bottom of image */}
+              <span aria-hidden="true" data-totto="sniff" className="bottom-1 left-5 lg:hidden" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
             </div>
 

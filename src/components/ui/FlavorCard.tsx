@@ -3,10 +3,11 @@ import { Sabor } from "@/data/sabores";
 
 type FlavorCardProps = {
   sabor: Sabor;
+  pose: string;
   onClick: (sabor: Sabor) => void;
 };
 
-export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
+export default function FlavorCard({ sabor, pose, onClick }: FlavorCardProps) {
   // Category coloring helper
   const getCategoryStyles = (category: string) => {
     switch (category) {
@@ -83,6 +84,7 @@ export default function FlavorCard({ sabor, onClick }: FlavorCardProps) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             sizes="(min-width: 1024px) 20vw, (min-width: 768px) 30vw, 50vw"
           />
+          <span aria-hidden="true" data-totto={pose} className="bottom-1 left-2 max-w-16 sm:max-w-14 xl:max-w-16" />
         </div>
 
         {/* Info */}

@@ -44,7 +44,7 @@ export default function Encuentranos() {
       <div className="mx-auto max-w-7xl px-6 md:px-8 relative z-10">
         
         {/* HEADER */}
-        <div className="text-center space-y-3 mb-16" data-reveal>
+        <div className="relative text-center space-y-3 mb-16" data-reveal>
           <span className="text-totto-red font-bold uppercase tracking-[0.2em] text-[11px] sm:text-xs block">
             COLONIA VÉRTIZ NARVARTE · CDMX
           </span>
@@ -53,6 +53,7 @@ export default function Encuentranos() {
           </h2>
           <p className="text-sm sm:text-base text-totto-dark/60 max-w-lg mx-auto leading-relaxed">
             Ven a visitarnos — te esperamos con el gelato listo
+            <span aria-hidden="true" data-totto="sit" className="top-[calc(100%+4rem)] left-[14%] -translate-y-full max-w-16 lg:max-w-20" />
           </p>
         </div>
 

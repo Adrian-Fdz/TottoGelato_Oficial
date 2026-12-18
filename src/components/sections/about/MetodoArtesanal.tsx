@@ -158,6 +158,7 @@ export default function MetodoArtesanal() {
 
   return (
     <section id="metodo-artesanal" className="snap-section py-20 bg-white/75 border-y border-totto-red/5 relative z-10">
+      <span aria-hidden="true" data-totto="sniff" className="top-0 left-[22%] max-w-20" />
       <div className="mx-auto max-w-5xl px-6 md:px-8">
         
         {/* Section Header */}
@@ -281,6 +282,7 @@ export default function MetodoArtesanal() {
 
             {/* IMAGE COLUMN */}
             <div className="lg:col-span-6 relative mt-4 lg:mt-0">
+              <span aria-hidden="true" data-totto="sleep" className="bottom-full right-[16%] max-w-24" />
               {/* Background decorative square */}
               <div className="absolute -top-3 -right-3 w-full h-full rounded-2xl bg-totto-red/5 -z-10 border border-totto-red/5"></div>
               

@@ -4,6 +4,10 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Sabor, sabores, SaborBase, SaborEtiqueta, SaborGrupo } from "@/data/sabores";
 import FlavorCard from "@/components/ui/FlavorCard";
+import TottoJourney from "@/components/ui/TottoJourney";
+import styles from "@/components/ui/TottoJourney.module.css";
+
+const poses = ["sniff", "sit", "play", "sleep", "wave", "stand", "sniff", "wave", "sit"];
 
 type Filtro = SaborBase | SaborGrupo | SaborEtiqueta;
 
@@ -58,7 +62,9 @@ export default function SaboresCatalog() {
   }, [selectedSabor]);
 
   return (
-    <section className="bg-[#fbf7e6] py-20 min-h-screen relative z-10 overflow-hidden">
+    <section className={`bg-[#fbf7e6] py-20 min-h-screen relative z-10 overflow-hidden ${styles.route}`}>
+      {/* Reconnect to the new cards when the filtered grid is replaced. */}
+      <TottoJourney key={activeFilter ?? "todos"} />
       {/* Artisanal waffle texture overlay */}
       <div className="absolute inset-0 bg-texture-waffle pointer-events-none" />
       
@@ -69,8 +75,9 @@ export default function SaboresCatalog() {
           <span className="text-totto-red font-bold uppercase tracking-widest text-xs">
             Catálogo completo
           </span>
-          <h1 className="text-5xl sm:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-totto-dark font-condensed">
+          <h1 className="lg:relative text-5xl sm:text-7xl font-bold uppercase leading-[0.95] tracking-tight text-totto-dark font-condensed">
             Nuestros <span className="text-[#8f1f1f]">sabores</span>
+            <span aria-hidden="true" data-totto="wave" className="bottom-full left-1/2 -translate-x-1/2 max-w-20 lg:bottom-0 lg:left-0 lg:translate-x-0 lg:max-w-24" />
           </h1>
           <p className="text-base sm:text-lg text-totto-dark/80 max-w-2xl mx-auto leading-relaxed">
             Elaborados a mano con ingredientes naturales. El catálogo se actualiza con nuevas creaciones cada temporada.
@@ -129,12 +136,13 @@ export default function SaboresCatalog() {
         {filteredSabores.length > 0 ? (
           <div
             key={activeFilter ?? "todos"}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-fade-in"
+            className={`${styles.catalog} grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-fade-in`}
           >
-            {filteredSabores.map((sabor) => (
+            {filteredSabores.map((sabor, index) => (
               <FlavorCard
                 key={sabor.id}
                 sabor={sabor}
+                pose={poses[index % poses.length]}
                 onClick={setSelectedSabor}
               />
             ))}

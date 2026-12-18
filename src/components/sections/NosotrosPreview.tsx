@@ -135,6 +135,7 @@ export default function NosotrosPreview() {
         {/* Totto */}
         <div className="lg:col-span-5" data-reveal="left">
           <div data-totto-frame className="relative mx-auto max-w-md [perspective:1000px]">
+            <span aria-hidden="true" data-totto="sleep" className="right-[15%] bottom-[99%]" />
             <button
               ref={photoRef}
               type="button"
@@ -230,7 +231,8 @@ export default function NosotrosPreview() {
             </p>
           </div>
 
-          <div className="mt-12" data-reveal>
+          <div className="relative mt-12" data-reveal>
+            <span aria-hidden="true" data-totto="wave" className="right-[15%] top-full sm:top-auto sm:bottom-0" />
             <Magnetic>
               <Link
                 href="/nosotros"

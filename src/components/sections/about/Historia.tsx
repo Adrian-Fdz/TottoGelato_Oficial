@@ -10,7 +10,8 @@ export default function Historia() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           {/* TEXT COLUMN */}
-          <div className="lg:col-span-7 space-y-6" data-reveal="left">
+          <div className="relative lg:col-span-7 space-y-6" data-reveal="left">
+            <span aria-hidden="true" data-totto="stand" className="bottom-full left-[10%] max-w-20 lg:hidden" />
             <div className="flex items-center gap-3">
               <span className="h-[1px] w-8 bg-totto-red"></span>
               <span className="text-totto-red font-bold uppercase tracking-[0.2em] text-xs">
@@ -38,6 +39,7 @@ export default function Historia() {
 
           {/* DUAL IMAGE COLLAGE COLUMN */}
           <div className="lg:col-span-5 relative mt-6 lg:mt-0" data-reveal="right">
+            <span aria-hidden="true" data-totto="sit" className="bottom-full right-[18%] max-w-20 lg:max-w-28" />
             {/* Background decorative square */}
             <div className="absolute -top-4 -right-4 w-72 h-72 rounded-3xl bg-totto-red/5 -z-10 border border-totto-red/5"></div>
             

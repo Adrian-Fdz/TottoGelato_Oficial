@@ -1,0 +1,67 @@
+.route [data-totto],
+.flight {
+  position: absolute;
+  z-index: 25;
+  width: clamp(4.5rem, 8.2vw, 7.5rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  visibility: hidden;
+  background: url("/images/totto-pixel.webp") 0 0 / 700% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Alternate the ends of successive rows. On a short final row use
+   its first card when the last column is missing. */
+.catalog > article:nth-child(even) [data-totto] {
+  left: auto;
+  right: 0.5rem;
+}
+
+@media (40rem <= width < 48rem) {
+  .catalog > article:not(:nth-child(4n + 1), :nth-child(4n), :nth-child(4n + 3):last-child) [data-totto] {
+    display: none;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .catalog > article:not(:nth-child(6n + 1), :nth-child(6n), :nth-child(6n + 4):nth-last-child(-n + 2)) [data-totto] {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .catalog > article:not(:nth-child(8n + 1), :nth-child(8n), :nth-child(8n + 5):nth-last-child(-n + 3)) [data-totto] {
+    display: none;
+  }
+}
+
+.route [data-totto="sit"] { background-position-x: calc(100% / 6); }
+.route [data-totto="sleep"] { background-position-x: 50%; }
+.route [data-totto="play"] { background-position-x: calc(400% / 6); }
+.route [data-totto="wave"] { background-position-x: calc(500% / 6); }
+.route [data-totto="sniff"] { background-position-x: 100%; }
+
+.route [data-totto][data-landed] {
+  visibility: visible;
+}
+
+.route [data-totto]::before {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  left: 12%;
+  width: 76%;
+  height: 6%;
+  border-radius: 50%;
+  background: rgb(65 31 15 / 14%);
+}
+
+.flight {
+  top: 0;
+  left: 0;
+  background-position-x: calc(200% / 6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route h1 [data-totto] { visibility: visible; }
+}

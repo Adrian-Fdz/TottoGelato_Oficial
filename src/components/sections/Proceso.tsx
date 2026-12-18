@@ -114,7 +114,8 @@ export default function Proceso() {
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-14 px-6 md:px-8 lg:grid-cols-12 lg:gap-16">
         {/* Sticky intro */}
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32" data-reveal="left">
+          <div className="relative lg:sticky lg:top-32" data-reveal="left">
+            <span aria-hidden="true" data-totto="sit" className="bottom-full left-4 lg:top-[calc(100%+1rem)] lg:bottom-auto lg:left-1/3" />
             <span className="text-xs font-bold uppercase tracking-[0.25em] text-totto-red">Así lo hacemos</span>
             <h2 className="mt-4 font-condensed text-[clamp(2.75rem,5.4vw,5rem)] font-bold uppercase leading-[0.95] tracking-tight text-totto-dark">
               Cuatro pasos,{" "}
@@ -152,6 +153,7 @@ export default function Proceso() {
             >
               <div className="grid grid-cols-1 md:grid-cols-2">
                 <div className="relative aspect-[16/9] overflow-hidden md:aspect-auto md:min-h-[340px]">
+                  <span aria-hidden="true" data-totto={i % 2 ? "play" : "stand"} className="bottom-2 left-5 lg:hidden" />
                   <Image
                     data-step-img
                     src={paso.img}

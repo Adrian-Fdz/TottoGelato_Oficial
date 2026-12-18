@@ -24,6 +24,7 @@ export default function SocialInvite() {
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_240px_200px_at_85%_15%,var(--color-totto-red),transparent),radial-gradient(ellipse_180px_150px_at_15%_85%,var(--color-totto-honey),transparent)] opacity-[0.04]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-8">
+        <span aria-hidden="true" data-totto="stand" className="right-[22%] bottom-full lg:right-1/2" />
 
         {/* Main Section: Text + Phone Mockup */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center mb-16">
@@ -202,6 +203,7 @@ export default function SocialInvite() {
 
         {/* Bottom: Full-width photo strip marquee */}
         <div className="relative">
+          <span aria-hidden="true" data-totto="sleep" className="bottom-full left-[12%]" />
           {/* Edge fades */}
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-[#fbf7e6] to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-[#fbf7e6] to-transparent z-10 pointer-events-none" />
