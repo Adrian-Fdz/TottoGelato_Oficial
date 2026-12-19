@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteOpenGraph } from "@/lib/site";
 import AboutHero from "@/components/sections/about/AboutHero";
+import TottoAlbum from "@/components/sections/about/TottoAlbum";
 import Historia from "@/components/sections/about/Historia";
 import MetodoArtesanal from "@/components/sections/about/MetodoArtesanal";
 import MisionVisionValores from "@/components/sections/about/MisionVisionValores";
@@ -22,30 +23,12 @@ export default function NosotrosPage() {
   return (
     <main className={`min-h-screen bg-[#fbf7e6] text-totto-dark relative overflow-x-clip ${styles.route}`}>
       <TottoJourney />
-      {/* overflow-x-clip, not overflow-hidden: "hidden" would turn <main> into a
-          scroll container, which detaches the sections from the page scroller and
-          breaks scroll snapping. "clip" crops without creating a scrollport. */}
       <AboutHero />
+      <TottoAlbum />
       <Historia />
       <MetodoArtesanal />
-
-      <div className="relative z-10 pb-24">
-        {/* Background image container */}
-        <div
-          className="absolute inset-0 pointer-events-none z-0 opacity-40 select-none"
-          style={{
-            backgroundImage: "url('/images/local/textura.webp')",
-            backgroundSize: "100% auto",
-            backgroundPosition: "top center",
-            backgroundRepeat: "no-repeat"
-          }}
-        />
-
-        <div className="relative z-10">
-          <MisionVisionValores />
-          <AboutCTA />
-        </div>
-      </div>
+      <MisionVisionValores />
+      <AboutCTA />
     </main>
   );
 }

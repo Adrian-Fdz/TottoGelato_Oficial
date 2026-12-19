@@ -37,7 +37,8 @@ export default function SmoothScroll() {
     const lenis = new Lenis({
       lerp: 0.11,
       wheelMultiplier: 0.9,
-      anchors: { offset: -96 },
+      // Lenis already accounts for the header via scroll-padding-top on html.
+      anchors: true,
       autoRaf: false,
     });
     instance = lenis;
