@@ -12,8 +12,8 @@ export default function MisionVisionValores() {
         <div className="bg-white rounded-[2.5rem] border border-totto-red/5 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col group hover:-translate-y-1">
           <div className="relative w-full aspect-[16/10] overflow-hidden bg-totto-red/5">
             <Image
-              src="/images/local_fachada.webp"
-              alt="Fachada del local de Totto Gelato"
+              src="/images/local/entrada.webp"
+              alt="Un cliente elige su gelato frente a la vitrina de Totto"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(min-width: 1024px) 40vw, 100vw"
@@ -41,8 +41,8 @@ export default function MisionVisionValores() {
         <div className="bg-white rounded-[2.5rem] border border-totto-red/5 shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden flex flex-col group hover:-translate-y-1">
           <div className="relative w-full aspect-[16/10] overflow-hidden bg-totto-red/5">
             <Image
-              src="/images/nosotros_hero_gelato.webp"
-              alt="Copa de gelato de vainilla y frutos rojos con oblea y cuchara en la gelatería"
+              src="/images/local/compartir.webp"
+              alt="Dos personas sostienen un cono y un vaso de gelato frente al mostrador"
               fill
               className="object-cover transition-transform duration-700 group-hover:scale-105"
               sizes="(min-width: 1024px) 40vw, 100vw"

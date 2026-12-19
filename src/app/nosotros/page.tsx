@@ -29,13 +29,12 @@ export default function NosotrosPage() {
       <Historia />
       <MetodoArtesanal />
 
-      {/* Container with BackgorundAboutUS.webp background */}
       <div className="relative z-10 pb-24">
         {/* Background image container */}
         <div
           className="absolute inset-0 pointer-events-none z-0 opacity-40 select-none"
           style={{
-            backgroundImage: "url('/images/BackgorundAboutUS.webp')",
+            backgroundImage: "url('/images/local/textura.webp')",
             backgroundSize: "100% auto",
             backgroundPosition: "top center",
             backgroundRepeat: "no-repeat"

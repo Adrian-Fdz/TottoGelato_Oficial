@@ -201,7 +201,7 @@ export default function Encuentranos() {
         {/* ASYMMETRIC EDITORIAL IMAGE GRID */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8" data-reveal-stagger>
           
-          {/* Main Wide Image (Facade) */}
+          {/* Main counter */}
           <div className="md:col-span-2 overflow-hidden rounded-3xl h-64 md:h-[400px] relative group border border-white/5 shadow-md">
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 z-10"></div>
             <Image
@@ -218,14 +218,14 @@ export default function Encuentranos() {
             </div>
           </div>
 
-          {/* Two Smaller Images (Interior and Copa) */}
+          {/* Display case and cone */}
           <div className="grid grid-rows-2 gap-6 h-64 md:h-[400px]">
             
             <div className="overflow-hidden rounded-3xl relative group border border-white/5 shadow-md">
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 z-10"></div>
               <Image
-                src="/images/local_interior.webp"
-                alt="Interior y vitrina de Totto Gelato"
+                src="/images/local/vitrina.webp"
+                alt="Tinas de pistache, chocolate y otros sabores bajo el cristal de la vitrina"
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"
                 className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"
@@ -240,11 +240,11 @@ export default function Encuentranos() {
             <div className="overflow-hidden rounded-3xl relative group border border-white/5 shadow-md">
               <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-60 z-10"></div>
               <Image
-                src="/images/local_gelato_detail.webp"
-                alt="Copa de gelato con bolas de pistache y chocolate y una oblea sobre un mostrador de mármol"
+                src="/images/local/artesanal.webp"
+                alt="Cono de gelato con una huellita de chocolate frente al mostrador de Totto"
                 fill
                 sizes="(min-width: 768px) 30vw, 100vw"
-                className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"
+                className="object-cover object-[center_25%] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:scale-105"
               />
               <div className="absolute bottom-4 left-4 z-20">
                 <span className="inline-flex items-center rounded-full bg-totto-dark/85 px-2.5 py-0.5 text-[10px] font-bold text-white shadow">

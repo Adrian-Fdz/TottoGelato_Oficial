@@ -5,12 +5,12 @@ export default function SocialInvite() {
     { src: "/images/helados/catalogo/ferrero.webp", tag: "#Ferrero", alt: "Gelato de Ferrero en vaso de Totto Gelato" },
     { src: "/images/helados/catalogo/cajeta.webp", tag: "#Cajeta", alt: "Gelato de Cajeta en vaso de Totto Gelato" },
     { src: "/images/helados/catalogo/maracuya.webp", tag: "#MaracuyáFresco", alt: "Gelato de Maracuyá en vaso de Totto Gelato" },
-    { src: "/images/local_fachada.webp", tag: "#NuestroLocal", alt: "Fachada de la gelatería Totto Gelato en la Narvarte" },
+    { src: "/images/local/bienvenida.webp", tag: "#NuestroLocal", alt: "Mostrador de Totto Gelato en la Narvarte" },
     { src: "/images/helados/catalogo/unicornio.webp", tag: "#TottoMoments", alt: "Gelato de Unicornio azul y rosa en vaso de Totto Gelato" },
     { src: "/images/helados/catalogo/stracciatella.webp", tag: "#GelatoReal", alt: "Gelato de Stracciatella en vaso de Totto Gelato" },
-    { src: "/images/local_interior.webp", tag: "#LaVitrina", alt: "Interior de Totto Gelato con la vitrina de gelatos" },
-    { src: "/images/local_gelato_detail.webp", tag: "#Artesanal", alt: "Copa de gelato con bolas de pistache y chocolate y una oblea" },
-    { src: "/images/nosotros_hero_gelato.webp", tag: "#Cremosidad", alt: "Copa de gelato de vainilla y frutos rojos con oblea y cuchara" },
+    { src: "/images/local/vitrina.webp", tag: "#LaVitrina", alt: "Tinas de gelato en la vitrina de Totto" },
+    { src: "/images/local/artesanal.webp", tag: "#Artesanal", alt: "Cono de gelato con huellita de chocolate" },
+    { src: "/images/local/vaso.webp", tag: "#Cremosidad", alt: "Vaso de gelato de pistache y chocolate" },
   ];
 
   return (

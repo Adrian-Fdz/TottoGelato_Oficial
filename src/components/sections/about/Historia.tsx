@@ -46,8 +46,8 @@ export default function Historia() {
             {/* Primary Image */}
             <div className="aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl border border-totto-red/10 relative group bg-white/40">
               <Image
-                src="/images/local_interior.webp"
-                alt="Interior de Totto Gelato"
+                src="/images/local/historia.webp"
+                alt="Interior de Totto Gelato con su vitrina curva color vino y lámparas blancas"
                 fill
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(min-width: 1024px) 30vw, 100vw"
@@ -61,8 +61,8 @@ export default function Historia() {
             {/* Secondary Overlapping Detail Image (Only visible on screens larger than mobile) */}
             <div className="absolute -bottom-8 -left-10 w-48 aspect-square rounded-2xl overflow-hidden shadow-2xl border-4 border-[#fbf7e6] hidden sm:block group/detail">
               <Image
-                src="/images/local_gelato_detail.webp"
-                alt="Copa de gelato con bolas de pistache y chocolate y una oblea sobre un mostrador de mármol"
+                src="/images/local/vaso.webp"
+                alt="Gelato de pistache y chocolate en un vaso de Totto"
                 fill
                 className="object-cover transition-transform duration-700 group-hover/detail:scale-110"
                 sizes="192px"

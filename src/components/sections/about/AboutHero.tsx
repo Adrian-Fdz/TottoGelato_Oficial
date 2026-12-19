@@ -120,8 +120,8 @@ export default function AboutHero() {
             {/* Image Wrapper */}
             <div className="relative w-full max-w-[360px] md:max-w-[420px] aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/10 group bg-[#520909]/40">
               <Image
-                src="/images/nosotros_hero_gelato_wide.webp"
-                alt="Gelatos artesanales en vitrina de Totto Gelato"
+                src="/images/local/bienvenida.webp"
+                alt="Vitrina de gelatos bajo el letrero iluminado de Totto y los retratos del San Bernardo"
                 fill
                 loading="eager"
                 fetchPriority="high"

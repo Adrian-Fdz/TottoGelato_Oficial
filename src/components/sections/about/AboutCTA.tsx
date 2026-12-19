@@ -50,8 +50,8 @@ export default function AboutCTA() {
           <div className="lg:col-span-5 hidden lg:block relative" data-reveal="right">
             <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/15 relative transform rotate-2 hover:rotate-0 transition-transform duration-500 bg-[#520909]/40 group-hover:scale-[1.02]">
               <Image
-                src="/images/local_gelato_detail.webp"
-                alt="Copa de gelato con bolas de pistache y chocolate y una oblea sobre un mostrador de mármol"
+                src="/images/local/ferrero.webp"
+                alt="Vaso de gelato con cobertura de chocolate y avellanas frente a la vitrina"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 25vw, 100vw"
