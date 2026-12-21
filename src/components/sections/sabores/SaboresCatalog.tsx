@@ -105,7 +105,7 @@ export default function SaboresCatalog() {
             ))}
           </div>
           {results.length === 0 && (
-            <div className="mx-auto max-w-xl rounded-[2rem] bg-[#fffdf6] px-6 py-10 text-center shadow-lg shadow-[#690d0d]/5">
+            <div className="mx-auto max-w-xl rounded-4xl bg-[#fffdf6] px-6 py-10 text-center shadow-lg shadow-[#690d0d]/5">
               <h2 className="font-condensed text-3xl font-bold uppercase">Sin sabores en esta categoría</h2>
               <p className="mt-3 text-pretty text-totto-dark/80">Por ahora no tenemos sabores con esta etiqueta en el catálogo.</p>
               <button type="button" onClick={() => setActive(0)} className="mt-6 cursor-pointer rounded-full bg-[#690d0d] px-6 py-3 text-sm font-bold text-totto-cream hover:bg-totto-red">

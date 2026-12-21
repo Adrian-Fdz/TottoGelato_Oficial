@@ -33,7 +33,7 @@ export default function FlavorCard({ sabor, pose, onClick, eager = false }: Flav
     <article className="relative">
       <button type="button" aria-label={`Ver detalle de ${sabor.nombre}`} aria-haspopup="dialog"
         onClick={() => onClick(sabor)}
-        className="group flex h-full w-full cursor-pointer flex-col rounded-[1.4rem] border border-[#690d0d]/10 bg-[#fffdf6] p-2 text-left shadow-lg shadow-[#690d0d]/5 hover:shadow-xl hover:shadow-[#690d0d]/10 motion-safe:transition-[box-shadow,translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.98] sm:rounded-[2rem] sm:p-3">
+        className="group flex h-full w-full cursor-pointer flex-col rounded-[1.4rem] border border-[#690d0d]/10 bg-[#fffdf6] p-2 text-left shadow-lg shadow-[#690d0d]/5 hover:shadow-xl hover:shadow-[#690d0d]/10 motion-safe:transition-[box-shadow,translate,scale] motion-safe:duration-300 motion-safe:hover:-translate-y-1 motion-safe:active:scale-[0.98] sm:rounded-4xl sm:p-3">
         <span className="relative block aspect-square w-full overflow-hidden rounded-2xl bg-totto-cream-dark sm:rounded-3xl">
           <Image src={sabor.imagen} alt="" fill loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1280px) 260px, (min-width: 1024px) 23vw, (min-width: 768px) 30vw, 46vw"

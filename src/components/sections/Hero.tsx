@@ -20,7 +20,7 @@ const { props: mobileImage } = getImageProps({
 
 export default function Hero() {
   return (
-    <section className="relative flex w-full min-h-[720px] md:min-h-[420px] md:h-[min(44.25vw,calc(100svh-4.875rem))] max-h-[720px] items-start md:items-center overflow-hidden border-b border-totto-red/10">
+    <section className="relative flex w-full min-h-180 md:min-h-105 md:h-[min(44.25vw,calc(100svh-4.875rem))] max-h-180 items-start md:items-center overflow-hidden border-b border-totto-red/10">
         <picture className="absolute inset-0 z-0">
             <source
               media="(min-width: 48rem)"
@@ -74,7 +74,7 @@ export default function Hero() {
                   className="group inline-flex items-center gap-2 rounded-full md:gap-3 bg-[#690d0d] py-2 pl-5 pr-2 text-sm font-bold md:pl-7 md:text-base text-totto-cream shadow-xl shadow-[#690d0d]/25 transition-colors duration-300 hover:bg-[#520909]"
                 >
                   Nuestros sabores
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-totto-cream text-[#690d0d] transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:rotate-[-45deg]">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-totto-cream text-[#690d0d] transition-transform duration-500 ease-(--ease-out-soft) group-hover:-rotate-45">
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
