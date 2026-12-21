@@ -6,7 +6,6 @@ import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SmoothScroll from "@/components/ui/SmoothScroll";
-import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { siteUrl, siteOpenGraph } from "@/lib/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -87,7 +86,6 @@ export default function RootLayout({
         <Header />
         <PageTransition>{children}</PageTransition>
         <Footer />
-        <WhatsAppButton />
         <ScrollReveal />
         <SmoothScroll />
         <script

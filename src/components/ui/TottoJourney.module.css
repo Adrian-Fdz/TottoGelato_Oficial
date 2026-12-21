@@ -41,6 +41,14 @@
 .route [data-totto="wave"] { background-position-x: calc(500% / 6); }
 .route [data-totto="sniff"] { background-position-x: 100%; }
 
+.route [data-totto="puppy"],
+.route [data-totto="cap"] {
+  background-image: url("/images/totto-album.webp");
+  background-size: 200% 100%;
+}
+
+.route [data-totto="cap"] { background-position-x: 100%; }
+
 .route [data-totto][data-landed] {
   visibility: visible;
 }

@@ -1,0 +1,54 @@
+.track {
+  position: relative;
+  display: flex;
+  text-align: center;
+}
+
+.track button:nth-last-child(-n + 2) [data-totto="wave"] { scale: -1 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .track [aria-pressed="true"] [data-totto] { visibility: visible; }
+}
+
+.track button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: clamp(0.75rem, 1.2vw, 1rem);
+  padding: 0.5rem 0;
+  color: #685147;
+}
+
+.track button::before {
+  content: "";
+  position: absolute;
+  inset: 1rem 0 auto;
+  height: 2px;
+  background: #690d0d40;
+}
+
+.track button:first-of-type::before { left: 50%; }
+.track button:last-of-type::before { right: 50%; }
+.track button .point {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-totto-red);
+  background: var(--color-totto-cream);
+}
+
+.track button:is(:hover, [aria-pressed="true"]) { color: var(--color-totto-red); }
+.track button[aria-pressed="true"] .point {
+  background: var(--color-totto-red);
+  box-shadow: 0 0 0 5px #aa23231a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .point { transition: scale 200ms, background-color 200ms; }
+  .track button:hover .point { scale: 1.2; }
+}

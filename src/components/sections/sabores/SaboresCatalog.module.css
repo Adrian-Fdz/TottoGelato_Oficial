@@ -1,0 +1,165 @@
+.intro {
+  display: grid;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-totto-red);
+}
+
+.eyebrow::before, .eyebrow::after {
+  content: "";
+  height: 1px;
+  width: 2.75rem;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.title {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: min(10.5vw, 5.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.print {
+  display: none;
+  position: relative;
+  width: 95%;
+  aspect-ratio: 1;
+  border: 0.55rem solid #fffdf6;
+  border-bottom-width: 1.5rem;
+  border-radius: 1.25rem;
+  background: #fffdf6;
+  box-shadow: 0 1rem 2rem -0.8rem #47200040;
+  rotate: -8deg;
+}
+
+.print:last-child { rotate: 8deg; justify-self: end; }
+.print img { border-radius: 0.8rem; }
+.print::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  left: 28%;
+  width: 44%;
+  height: 16%;
+  background: #fff2bcbf;
+  rotate: 4deg;
+}
+
+.filters {
+  max-width: 58rem;
+  margin: 5rem auto 0;
+}
+
+.toolbar, .controls, .surprise {
+  display: flex;
+  align-items: center;
+}
+
+.toolbar {
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 1.25rem 0.25rem;
+}
+
+.surprise, .close, .controls button {
+  border-radius: 999px;
+  cursor: pointer;
+  color: #690d0d;
+  background: #fffdf6;
+  border: 1px solid #690d0d40;
+}
+
+.surprise {
+  gap: 0.6rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: var(--color-totto-cream);
+  background: #690d0d;
+}
+
+.dialog {
+  margin: auto;
+  width: min(55rem, 92vw);
+  max-height: 90svh;
+  border-radius: 2rem;
+  border: 0;
+  overflow: hidden;
+  background: #fffdf6;
+  color: var(--color-totto-dark);
+  box-shadow: 0 2rem 6rem #21060640;
+}
+
+.dialog::backdrop { background: rgb(29 14 10 / 72%); }
+.controls {
+  gap: 1rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.close, .controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.close {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 1;
+}
+
+.close:hover, .controls button:hover, .surprise:hover {
+  color: var(--color-totto-cream);
+  background: var(--color-totto-red);
+}
+
+@media (width < 48rem) {
+  .dialog { max-width: max(21rem, 52svh); }
+  .filters button {
+    flex: 1 1 auto;
+    font-size: clamp(0.59rem, 2.85vw, 0.925rem);
+    white-space: nowrap;
+  }
+  .filters button [data-totto] { max-width: min(13vw, 3.5rem); }
+  .surprise { font-size: 0.75rem; padding: 0.75rem 1rem; }
+  .controls { justify-content: center; }
+}
+
+@media (width >= 48rem) {
+  .intro { grid-template-columns: 18% 1fr 18%; }
+  .title { font-size: min(6.6vw, 5.65rem); }
+  .print { display: block; }
+  .filters { margin-top: 6.25rem; }
+  .toolbar { padding-block: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .print, .surprise, .close, .controls button, .surprise svg {
+    transition: rotate 400ms var(--ease-out-soft), scale 300ms var(--ease-out-soft), background-color 250ms, color 250ms;
+  }
+  .print:hover { rotate: 0deg; scale: 1.04; }
+  .surprise:hover svg { rotate: -18deg; scale: 1.15; }
+  .surprise:active, .close:active, .controls button:active { scale: 0.93; }
+  .dialog[open] { animation: var(--animate-scale-in); }
+}

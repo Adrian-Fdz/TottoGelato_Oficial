@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "@/components/ui/TransitionLink";
 import Magnetic from "@/components/ui/Magnetic";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
 import { setScrollLocked } from "@/components/ui/SmoothScroll";
 
 const navLinks = [
@@ -106,6 +107,8 @@ export default function Header() {
             </Link>
           </Magnetic>
         </nav>
+
+        <WhatsAppButton inlineOnMobile={pathname === "/sabores"} />
 
         {/* MOBILE MENU BUTTON: two bars that cross into an X */}
         <button

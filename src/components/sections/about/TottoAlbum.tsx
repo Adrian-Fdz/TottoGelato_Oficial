@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { setScrollLocked } from "@/components/ui/SmoothScroll";
+import TottoTimeline from "@/components/ui/TottoTimeline";
 import styles from "./About.module.css";
 
 const photos = [
@@ -87,7 +88,12 @@ const photos = [
   },
 ];
 
-const chapters = [...new Set(photos.map(photo => photo.chapter))];
+const chapters = [
+  { name: "Cachorro", pose: "puppy" },
+  { name: "En casa", pose: "sleep" },
+  { name: "Saludos", pose: "wave" },
+  { name: "Heladería", pose: "cap" },
+];
 
 export default function TottoAlbum() {
   const [current, setCurrent] = useState(0);
@@ -96,7 +102,7 @@ export default function TottoAlbum() {
   const strip = useRef<HTMLDivElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const photo = photos[current];
-  const chapter = chapters.indexOf(photo.chapter);
+  const chapter = chapters.findIndex(({ name }) => name === photo.chapter);
   const move = (step: number) => setCurrent(i => (i + step + photos.length) % photos.length);
 
   useEffect(() => {
@@ -171,17 +177,13 @@ export default function TottoAlbum() {
         </div>
 
         <div className="self-start">
-          <div role="group" aria-label="Capítulos del álbum" className={styles.timeline}>
-            {chapters.map((name, index) => (
-              <button type="button" key={name} aria-pressed={chapter === index}
-                onClick={() => setCurrent(photos.findIndex(item => item.chapter === name))}>
-                <span aria-hidden="true" />
-                {name}
-              </button>
-            ))}
-            <span aria-hidden="true" data-totto="sit" className="bottom-[calc(100%-0.6rem)] max-w-14 -translate-x-1/2 lg:max-w-20"
-              style={{left: `${(chapter + 0.5) * 100 / chapters.length}%`}} />
-          </div>
+          <TottoTimeline
+            label="Capítulos del álbum"
+            className={styles.timeline}
+            options={chapters}
+            active={chapter}
+            onSelect={index => setCurrent(photos.findIndex(item => item.chapter === chapters[index].name))}
+          />
 
           <p key={photo.src} className="mx-auto mt-2 min-h-[5em] max-w-[calc(100vw-9.5rem)] text-center text-sm leading-relaxed text-pretty text-totto-dark/80 motion-safe:animate-fade-in md:mt-5 md:max-w-md md:text-base lg:text-lg">
             {photo.story}
