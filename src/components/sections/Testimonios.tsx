@@ -1,78 +1,48 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import styles from "./Testimonios.module.css";
 
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  review: string;
-  rating: number;
-  date: string;
-  source: "Google" | "Instagram" | "Foodie";
-  initials: string;
-  accentColor: string;
-}
-
-/* Static content, hoisted out of the component so its identity is stable
-   across renders and never has to be a hook dependency. */
-const testimonials: Testimonial[] = [
+const testimonials = [
   {
-    id: 1,
     name: "Miguel Morales",
-    role: "Cliente Frecuente",
-    review:
-      "El mejor gelato de pistache en toda la CDMX. La textura es increíblemente densa y cremosa, idéntica a la que probé en las tradicionales gelaterías de Florencia. Se nota de inmediato la pureza del ingrediente.",
+    photo: "local/vaso",
+    lead: "El mejor gelato de pistache en toda la CDMX.",
+    review: "La textura es increíblemente densa y cremosa, idéntica a la que probé en las tradicionales gelaterías de Florencia. Se nota de inmediato la pureza del ingrediente.",
     rating: 5,
-    date: "Hace 2 semanas",
     source: "Google",
-    initials: "MM",
-    accentColor: "totto-honey",
   },
   {
-    id: 2,
     name: "Helena Ornelas",
-    role: "Food Blogger",
-    review:
-      "Los sabores de temporada de Totto Gelato son una obra de arte. El de maracuyá con albahaca fresca es simplemente espectacular, un balance de acidez y dulzura perfecto. ¡Se ha convertido en mi parada semanal obligada!",
+    photo: "proceso_ingredientes",
+    lead: "Los sabores de temporada de Totto Gelato son una obra de arte.",
+    review: "El de maracuyá con albahaca fresca es simplemente espectacular, un balance de acidez y dulzura perfecto. ¡Se ha convertido en mi parada semanal obligada!",
     rating: 5,
-    date: "Hace 1 mes",
     source: "Instagram",
-    initials: "HO",
-    accentColor: "totto-red",
   },
   {
-    id: 3,
     name: "Lucia Gonzales",
-    role: "Local Guide",
-    review:
-      "Me encanta el taller abierto donde puedes ver cómo mantecan el helado en el momento. Cero aditivos, sin bases industriales y en el corazón de la Narvarte. La atención es sumamente cálida e italiana.",
+    photo: "proceso_mantecacion",
+    lead: "Me encanta el taller abierto donde puedes ver cómo mantecan el helado en el momento.",
+    review: "Cero aditivos, sin bases industriales y en el corazón de la Narvarte. La atención es sumamente cálida e italiana.",
     rating: 5,
-    date: "Hace 3 días",
     source: "Google",
-    initials: "LG",
-    accentColor: "totto-pistachio",
   },
   {
-    id: 4,
     name: "Jose Guevara",
-    role: "Vecino Narvarte",
-    review:
-      "Desde que abrieron cambió la cuadra. Cada que paso por la calle el olor es irresistible. Mis hijos ya no piden helado de marca, sólo quieren Totto. Es otra cosa completamente distinta. 100% recomendado.",
+    photo: "local/compartir",
+    lead: "Desde que abrieron cambió la cuadra.",
+    review: "Cada que paso por la calle el olor es irresistible. Mis hijos ya no piden helado de marca, sólo quieren Totto. Es otra cosa completamente distinta. 100% recomendado.",
     rating: 5,
-    date: "Hace 1 semana",
     source: "Google",
-    initials: "JG",
-    accentColor: "totto-hazelnut",
   },
 ];
 
-/* Defined at module scope: a component declared inside another component is
-   a fresh type on every render, which remounts its subtree needlessly. */
 function SourceIcon({ source }: { source: string }) {
   if (source === "Google")
     return (
-      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+      <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
         <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4" />
         <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
         <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
@@ -80,246 +50,190 @@ function SourceIcon({ source }: { source: string }) {
       </svg>
     );
   return (
-    <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+    <svg aria-hidden="true" className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
     </svg>
   );
 }
 
+function Postmark() {
+  return (
+    <svg aria-hidden="true" className={styles.postmark} viewBox="0 0 158 100" fill="none" stroke="currentColor" strokeWidth="2">
+      {[38, 46, 54, 62].map(y => (
+        <path key={y} d={`M2 ${y}q11 -7 22 0t22 0t22 0`} />
+      ))}
+      <g transform="rotate(13 109 50)">
+        <circle cx="109" cy="50" r="46" strokeWidth="2.6" />
+        <circle cx="109" cy="50" r="41" strokeDasharray="1 3" />
+        <circle cx="109" cy="50" r="26" />
+        <path id="totto-stamp-top" d="M80 50a29 29 0 0 1 58 0" stroke="none" />
+        <path id="totto-stamp-base" d="M72 50a37 37 0 0 0 74 0" stroke="none" />
+        <g fill="currentColor" stroke="none" textAnchor="middle" fontSize="10" fontWeight="700" letterSpacing="1.25">
+          <text><textPath href="#totto-stamp-top" startOffset="50%">TOTTO GELATO</textPath></text>
+          <text><textPath href="#totto-stamp-base" startOffset="50%">NARVARTE</textPath></text>
+          <circle cx="76" cy="54" r="2" />
+          <circle cx="142" cy="54" r="2" />
+          <g transform="translate(109 51) rotate(-24)">
+            <ellipse cx="-13" cy="-4" rx="3.6" ry="5.2" transform="rotate(-24 -13 -4)" />
+            <ellipse cx="13" cy="-4" rx="3.6" ry="5.2" transform="rotate(24 13 -4)" />
+            <ellipse cx="-5" cy="-11" rx="4" ry="5.6" />
+            <ellipse cx="5" cy="-11" rx="4" ry="5.6" />
+            <path d="M-11 6Q0 -10 11 6C17 15 8 16 3 14Q0 13 -3 14C-8 16 -17 15 -11 6Z" />
+          </g>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+function Arrow({ back = false }: { back?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={back ? "rotate-180" : undefined}>
+      <path d="M3 12h18m-7-7 7 7-7 7" />
+    </svg>
+  );
+}
+
+function Stars({ rating }: { rating: number }) {
+  return (
+    <div role="img" aria-label={`${rating} de 5 estrellas`} className="flex gap-1 text-totto-honey">
+      {Array.from({ length: rating }, (_, i) => (
+        <svg key={i} aria-hidden="true" className="size-5 md:size-6" viewBox="0 0 24 24" fill="currentColor"
+          stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+          <path d="m12 2 3 6.5 7 .9-5.2 5 1.4 7-6.2-3.6-6.2 3.6 1.4-7-5.2-5 7-.9Z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function Testimonios() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [pendingIndex, setPendingIndex] = useState<number | null>(null);
-  const [canAutoPlay, setCanAutoPlay] = useState(false);
+  const card = useRef<HTMLDivElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [canPlay, setCanPlay] = useState(false);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !("IntersectionObserver" in window)) return;
-
+    if (!card.current || !("IntersectionObserver" in window)) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
-    const updateAutoPlay = () => setCanAutoPlay(inView && !document.hidden && !motion.matches);
-
+    const sync = () => setCanPlay(inView && !document.hidden && !motion.matches);
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      updateAutoPlay();
-    });
-    observer.observe(section);
-    document.addEventListener("visibilitychange", updateAutoPlay);
-    motion.addEventListener("change", updateAutoPlay);
-
+      inView = entry.intersectionRatio >= 0.6;
+      sync();
+    }, { threshold: 0.6 });
+    observer.observe(card.current);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", updateAutoPlay);
-      motion.removeEventListener("change", updateAutoPlay);
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
     };
   }, []);
 
-  useEffect(() => {
-    if (pendingIndex === null) return;
-
-    const timeout = setTimeout(() => {
-      setActiveIndex(pendingIndex);
-      setPendingIndex(null);
-    }, 350);
-
-    return () => clearTimeout(timeout);
-  }, [pendingIndex]);
-
-  const selectTestimonial = (index: number) => {
-    if (index === activeIndex || pendingIndex !== null) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setActiveIndex(index);
-      return;
-    }
-
-    setPendingIndex(index);
-  };
-
-  const active = testimonials[activeIndex];
-
+  function select(next: number) {
+    setPaused(true);
+    setIndex((next + testimonials.length) % testimonials.length);
+  }
 
   return (
-    <section
-      ref={sectionRef}
-      id="testimonios"
-      className="snap-section relative py-28 overflow-hidden"
-    >
-      {/* Warm cream background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#fbf7e6] via-[#f8f0d4] to-[#fbf7e6]" />
-      
-      {/* Subtle radial glow accent */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_420px_360px_at_25%_50%,var(--color-totto-red),transparent),radial-gradient(ellipse_320px_280px_at_90%_85%,var(--color-totto-honey),transparent)] opacity-[0.04]" />
-      
-      {/* Top edge accent */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-totto-red/15 to-transparent" />
-      
-      {/* Texture overlay */}
-      <div className="absolute inset-0 bg-texture-waffle opacity-50 pointer-events-none" />
-
-      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-8">
-
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-5" data-reveal>
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-totto-red/5 border border-totto-red/10">
-            <span className="h-1.5 w-1.5 rounded-full bg-totto-honey" />
-            <span className="text-totto-red font-bold uppercase tracking-[0.25em] text-[9px] sm:text-[10px]">
-              OPINIONES VERIFICADAS
+    <section id="testimonios" aria-labelledby="reviews-heading" className={`snap-section bg-texture-waffle ${styles.section}`}>
+      <div className="mx-auto max-w-6xl">
+        <header className="text-center" data-reveal>
+          <p className={styles.kicker}>Lo que dicen nuestros clientes</p>
+          <h2 id="reviews-heading" className={styles.title}>
+            De boca{" "}
+            <span className="relative inline-block text-totto-red">en boca
+              <svg aria-hidden="true" viewBox="0 0 250 23" className="absolute top-full left-0 w-full" fill="none">
+                <path d="M4 17Q92 -1 246 9Q141 7 64 20" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
-          </div>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-totto-dark font-condensed leading-[1.05]">
-            Lo Que Dicen<br className="hidden sm:block" /> Nuestros Clientes
           </h2>
-          <p className="text-sm sm:text-base text-totto-dark/50 max-w-xl mx-auto leading-relaxed">
-            Reseñas reales de quienes ya descubrieron la diferencia del gelato artesanal auténtico.
-          </p>
-        </div>
+        </header>
 
-        {/* Main Testimonial Display */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center" data-reveal="fade">
-
-          {/* LEFT: Large Quote Card */}
-          <div className="lg:col-span-7 relative">
-            <span aria-hidden="true" data-totto="sit" className="right-[16%] bottom-full max-w-16 lg:max-w-20" />
-            {/* Giant decorative quote mark */}
-            <div className="absolute -top-8 -left-2 text-totto-red/[0.07] text-[180px] md:text-[240px] leading-none font-serif select-none pointer-events-none z-0">
-              &ldquo;
+        <div role="group" aria-roledescription="carrusel" aria-label="Reseñas de clientes" className={styles.carousel}
+          onKeyDown={event => {
+            if (event.key === "ArrowLeft") select(index - 1);
+            if (event.key === "ArrowRight") select(index + 1);
+          }}>
+          <div className={styles.card} ref={card} data-reveal="fade"
+            onTouchStart={event => {
+              const finger = event.touches[0];
+              touch.current = event.touches.length === 1 ? { x: finger.clientX, y: finger.clientY } : null;
+            }}
+            onTouchEnd={event => {
+              if (!touch.current) return;
+              const finger = event.changedTouches[0];
+              const dx = finger.clientX - touch.current.x;
+              const dy = finger.clientY - touch.current.y;
+              touch.current = null;
+              if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.5)) select(index + (dx < 0 ? 1 : -1));
+            }}>
+            <span aria-hidden="true" data-totto="sit" className={styles.totto} />
+            <Postmark />
+            <div className={styles.photos} aria-hidden="true">
+              {testimonials.map((item, i) => (
+                <Image key={item.photo} src={`/images/${item.photo}.webp`} alt="" fill
+                  sizes="(min-width: 1152px) 450px, (min-width: 768px) 38vw, 94vw"
+                  className={i === index ? styles.current : undefined} />
+              ))}
             </div>
-
-            <div
-              className={`relative z-10 transition-opacity duration-350 motion-reduce:transition-none ${
-                pendingIndex === null ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              {/* Stars */}
-              <div className="flex gap-1.5 mb-6">
-                {[...Array(active.rating)].map((_, i) => (
-                  <svg
-                    key={i}
-                    className="h-5 w-5 text-totto-honey fill-current drop-shadow-[0_0_4px_rgba(226,163,71,0.25)]"
-                    viewBox="0 0 20 20"
-                  >
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-
-              {/* Review text */}
-              <blockquote className="text-xl sm:text-2xl md:text-3xl text-totto-dark/85 leading-relaxed tracking-tight font-sans mb-8">
-                &ldquo;{active.review}&rdquo;
-              </blockquote>
-
-              {/* Author row */}
-              <div className="flex items-center gap-4">
-                {/* Avatar initials */}
-                <div className="h-12 w-12 rounded-full bg-gradient-to-br from-totto-red to-totto-red-dark flex items-center justify-center border-2 border-totto-red/20 shadow-lg shadow-totto-red/10">
-                  <span className="text-totto-cream font-bold text-sm tracking-wide">
-                    {active.initials}
-                  </span>
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-bold text-totto-dark text-base">
-                    {active.name}
-                  </span>
-                  <span className="text-xs text-totto-dark/40">
-                    {active.role} · {active.date}
-                  </span>
-                </div>
-                {/* Source badge */}
-                <div className="ml-auto flex items-center gap-1.5 bg-white/70 border border-totto-red/8 rounded-full px-3 py-1.5 shadow-sm">
-                  <SourceIcon source={active.source} />
-                  <span className="text-[10px] font-bold text-totto-dark/60 uppercase tracking-wider">
-                    {active.source}
-                  </span>
-                </div>
-              </div>
+            <div className={styles.notes} aria-live={paused || !canPlay ? "polite" : "off"} aria-atomic="true">
+              {testimonials.map((item, i) => (
+                <figure key={item.name} aria-hidden={i !== index} className={styles.note}>
+                  <Stars rating={item.rating} />
+                  <blockquote>
+                    “<strong>{item.lead}</strong> {item.review}”
+                  </blockquote>
+                  <figcaption>
+                    <span className="font-bold">{item.name}</span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-totto-dark/75">
+                      <SourceIcon source={item.source} /> {item.source}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
 
-          {/* RIGHT: Selection panel + stats */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Testimonial selector cards */}
-            <div className="space-y-3">
-              {testimonials.map((t, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={t.id}
-                    onClick={() => selectTestimonial(idx)}
-                    suppressHydrationWarning
-                    className={`w-full text-left rounded-2xl p-4 transition-all duration-300 border relative overflow-hidden group ${
-                      isActive
-                        ? "bg-white border-totto-red/15 shadow-lg shadow-totto-red/5"
-                        : "bg-white/50 border-totto-dark/5 hover:bg-white/80 hover:border-totto-red/10 hover:shadow-md"
-                    }`}
-                  >
-                    {/* Progress bar on active */}
-                    {isActive && canAutoPlay && pendingIndex === null && (
-                      <div
-                        aria-hidden="true"
-                        className="absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-totto-red motion-safe:animate-[testimonial-progress_7s_linear_both] motion-reduce:hidden"
-                        onAnimationEnd={() => selectTestimonial((activeIndex + 1) % testimonials.length)}
-                      />
+          <div className={styles.footer}>
+            <div className={styles.controls}>
+              <button type="button" aria-label="Reseña anterior" className={styles.arrow} onClick={() => select(index - 1)}>
+                <Arrow back />
+              </button>
+              {testimonials.map((item, i) => (
+                <button key={item.name} type="button" className={styles.tab} aria-pressed={i === index}
+                  aria-label={`Leer reseña de ${item.name}`} onClick={() => select(i)}>
+                  <span>
+                    {canPlay && i === index && !paused && (
+                      <span aria-hidden="true" className={styles.timer}
+                        onAnimationEnd={() => setIndex((i + 1) % testimonials.length)} />
                     )}
-                    
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`h-9 w-9 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300 flex-shrink-0 ${
-                          isActive
-                            ? "bg-totto-red text-totto-cream scale-110"
-                            : "bg-totto-red/5 text-totto-dark/40 group-hover:text-totto-dark/60 group-hover:bg-totto-red/10"
-                        }`}
-                      >
-                        {t.initials}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <span
-                          className={`block text-sm font-bold truncate transition-colors duration-300 ${
-                            isActive ? "text-totto-dark" : "text-totto-dark/50 group-hover:text-totto-dark/70"
-                          }`}
-                        >
-                          {t.name}
-                        </span>
-                        <span className="block text-[10px] text-totto-dark/30 truncate">
-                          {t.role} · vía {t.source}
-                        </span>
-                      </div>
-                      {/* Active indicator dot */}
-                      <div
-                        className={`h-2 w-2 rounded-full flex-shrink-0 transition-all duration-300 ${
-                          isActive ? "bg-totto-red scale-100" : "bg-totto-dark/10 scale-75"
-                        }`}
-                      />
-                    </div>
-                  </button>
-                );
-              })}
+                  </span>
+                </button>
+              ))}
+              <button type="button" aria-label="Reseña siguiente" className={styles.arrow} onClick={() => select(index + 1)}>
+                <Arrow />
+              </button>
+              <button type="button" className={styles.pause} onClick={() => setPaused(!paused)}
+                aria-label={paused ? "Reanudar reseñas" : "Pausar reseñas"}>
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                  <path d={paused ? "M4 2 18 10 4 18Z" : "M4 2h4v16H4zm8 0h4v16h-4z"} />
+                </svg>
+              </button>
             </div>
-
-            {/* Mini stats strip */}
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-bold text-totto-dark font-condensed">4.7</span>
-                <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Calificación</span>
-              </div>
-              <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-bold text-totto-dark font-condensed">175+</span>
-                <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Reseñas</span>
-              </div>
-              <div className="bg-white/70 border border-totto-red/5 rounded-xl px-3 py-4 text-center shadow-sm">
-                <span className="block text-2xl font-bold text-totto-dark font-condensed">100%</span>
-                <span className="block text-[9px] text-totto-dark/40 font-semibold uppercase tracking-wider mt-1">Recomiendan</span>
-              </div>
-            </div>
+            <a className={styles.maps} href="https://www.google.com/maps/place/totto+gelato/data=!4m2!3m1!1s0x85d1ff12d2602757:0x5594c11e6dae3397"
+              target="_blank" rel="noopener noreferrer">
+              <SourceIcon source="Google" />
+              <strong>4.7 / 5</strong> · 175 reseñas en Google
+              <span className="-rotate-45"><Arrow /></span>
+            </a>
           </div>
-
         </div>
       </div>
-
-      {/* Bottom edge line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-totto-red/10 to-transparent" />
     </section>
   );
 }
