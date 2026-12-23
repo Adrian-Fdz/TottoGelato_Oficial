@@ -8,8 +8,6 @@ import { scrollToTop } from "@/components/ui/SmoothScroll";
 export default function Footer() {
   const [isOpen, setIsOpen] = useState(false);
   const [statusMessage, setStatusMessage] = useState("Lun a Dom · 12:00 a 20:00");
-  const [email, setEmail] = useState("");
-  const [newsletterStatus, setNewsletterStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // Check shop status based on CDMX Time (UTC-6)
@@ -52,19 +50,6 @@ export default function Footer() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes("@")) {
-      setNewsletterStatus("error");
-      return;
-    }
-    setNewsletterStatus("loading");
-    setTimeout(() => {
-      setNewsletterStatus("success");
-      setEmail("");
-    }, 1500);
-  };
-
   return (
     <footer className="snap-end relative bg-[#2e2c2c] text-totto-cream-dark border-t border-totto-red/10 pt-16 pb-12 overflow-hidden">
       {/* Dynamic Scroll to Top Button */}
@@ -84,7 +69,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 pb-12 border-b border-white/10">
           
           {/* Brand & Status Column */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-8 space-y-6">
             <Link href="/" className="inline-block">
               <Image
                 src="/images/LogoHeader.webp"
@@ -114,7 +99,7 @@ export default function Footer() {
           </div>
 
           {/* Quick Links Column */}
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-4 space-y-4 lg:justify-self-end">
             <h4 className="text-white font-bold text-sm uppercase tracking-wider">Enlaces</h4>
             <ul className="space-y-2 text-sm">
               <li>
@@ -140,67 +125,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Newsletter Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider">Club del Gelato</h4>
-            <p className="text-xs text-totto-cream-dark/75 leading-relaxed">
-              Recibe notificaciones exclusivas de nuestros sabores secretos y ofertas especiales de temporada.
-            </p>
-            
-            {/* Reactive Form */}
-            <form onSubmit={handleNewsletterSubmit} className="space-y-2 pt-2">
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (newsletterStatus === "error") setNewsletterStatus("idle");
-                  }}
-                  suppressHydrationWarning
-                  placeholder="Tu correo electrónico"
-                  className="bg-white/5 border border-white/10 rounded-full px-4 py-2.5 text-sm text-white placeholder-totto-cream-dark/40 focus:border-totto-red focus:ring-1 focus:ring-totto-red flex-1"
-                  required
-                  disabled={newsletterStatus === "loading" || newsletterStatus === "success"}
-                />
-                <button
-                  type="submit"
-                  suppressHydrationWarning
-                  disabled={newsletterStatus === "loading" || newsletterStatus === "success"}
-                  className="bg-totto-red hover:bg-totto-red-light disabled:bg-white/10 disabled:text-white/40 text-totto-cream font-bold text-xs px-6 py-2.5 rounded-full shadow-md transition-all flex items-center justify-center min-h-[40px]"
-                >
-                  {newsletterStatus === "loading" ? (
-                    <svg className="animate-spin h-5 w-5 text-totto-cream" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                  ) : newsletterStatus === "success" ? (
-                    "✓ ¡Suscrito!"
-                  ) : (
-                    "Unirme"
-                  )}
-                </button>
-              </div>
-
-              {/* Status Message */}
-              {newsletterStatus === "success" && (
-                <p className="text-xs text-emerald-400 font-semibold animate-fade-in">
-                  ¡Gracias por unirte! Te mantendremos informado.
-                </p>
-              )}
-              {newsletterStatus === "error" && (
-                <p className="text-xs text-totto-red-light font-semibold animate-shake">
-                  Por favor ingresa un correo válido.
-                </p>
-              )}
-            </form>
-          </div>
-
         </div>
 
         {/* Bottom Credits */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
-          <p>© {new Date().getFullYear()} Totto Gelato. Todos los derechos reservados.</p>
+          <div className="flex flex-col items-center gap-2 md:flex-row md:gap-4">
+            <p>© {new Date().getFullYear()} Totto Gelato. Todos los derechos reservados.</p>
+            <Link href="/aviso-de-privacidad" className="underline decoration-white/20 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-white/60">
+              Aviso de privacidad
+            </Link>
+          </div>
           <div className="flex items-center gap-6">
             <a href="https://www.google.com/maps/place/totto+gelato/data=!4m2!3m1!1s0x85d1ff12d2602757:0x5594c11e6dae3397?sa=X&ved=1t:242&ictx=111" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5">
               <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
