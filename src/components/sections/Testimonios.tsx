@@ -4,36 +4,37 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./Testimonios.module.css";
 
+// Resúmenes de opiniones públicas de Google Maps consultadas el 22/12/2026.
 const testimonials = [
   {
-    name: "Miguel Morales",
-    photo: "local/vaso",
-    lead: "El mejor gelato de pistache en toda la CDMX.",
-    review: "La textura es increíblemente densa y cremosa, idéntica a la que probé en las tradicionales gelaterías de Florencia. Se nota de inmediato la pureza del ingrediente.",
+    name: "Victor Daniel Pantoja Garfias",
+    photo: "local/vitrina",
+    lead: "Clásicos deliciosos y sabores que sorprenden.",
+    review: "Considera a Totto una de las mejores heladerías de la Ciudad de México y destaca sus ediciones de temporada, especialmente las inspiradas en Lucky Charms y donas Krispy Kreme.",
     rating: 5,
     source: "Google",
   },
   {
-    name: "Helena Ornelas",
-    photo: "proceso_ingredientes",
-    lead: "Los sabores de temporada de Totto Gelato son una obra de arte.",
-    review: "El de maracuyá con albahaca fresca es simplemente espectacular, un balance de acidez y dulzura perfecto. ¡Se ha convertido en mi parada semanal obligada!",
-    rating: 5,
-    source: "Instagram",
-  },
-  {
-    name: "Lucia Gonzales",
-    photo: "proceso_mantecacion",
-    lead: "Me encanta el taller abierto donde puedes ver cómo mantecan el helado en el momento.",
-    review: "Cero aditivos, sin bases industriales y en el corazón de la Narvarte. La atención es sumamente cálida e italiana.",
+    name: "Karla Sánchez",
+    photo: "local/artesanal",
+    lead: "Una gran variedad y pequeños detalles que enamoran.",
+    review: "Le encantaron los conos, las opciones de toppings y el chocolatito en forma de huella que acompaña a cada helado. Recomienda Totto para disfrutar de un buen postre.",
     rating: 5,
     source: "Google",
   },
   {
-    name: "Jose Guevara",
+    name: "Alo González (Alo Glez)",
     photo: "local/compartir",
-    lead: "Desde que abrieron cambió la cuadra.",
-    review: "Cada que paso por la calle el olor es irresistible. Mis hijos ya no piden helado de marca, sólo quieren Totto. Es otra cosa completamente distinta. 100% recomendado.",
+    lead: "Una experiencia que vale la pena repetir.",
+    review: "Destaca la calidad de los gelatos, el buen precio y la amabilidad del equipo. Disfruta encontrar sabores distintos con frecuencia.",
+    rating: 5,
+    source: "Google",
+  },
+  {
+    name: "Lorena Herrera",
+    photo: "galeria_perro_totto",
+    lead: "Un paseo con premio, también para los peludos.",
+    review: "Disfrutó todos los gelatos que probó, agradeció el excelente servicio y contó que su perrito también salió consentido de la visita.",
     rating: 5,
     source: "Google",
   },
@@ -185,13 +186,13 @@ export default function Testimonios() {
               {testimonials.map((item, i) => (
                 <figure key={item.name} aria-hidden={i !== index} className={styles.note}>
                   <Stars rating={item.rating} />
-                  <blockquote>
-                    “<strong>{item.lead}</strong> {item.review}”
-                  </blockquote>
+                  <p className={styles.reviewText}>
+                    <strong>{item.lead}</strong> {item.review}
+                  </p>
                   <figcaption>
                     <span className="font-bold">{item.name}</span>
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-totto-dark/75">
-                      <SourceIcon source={item.source} /> {item.source}
+                      <SourceIcon source={item.source} /> {item.source} · Resumen
                     </span>
                   </figcaption>
                 </figure>
@@ -228,7 +229,7 @@ export default function Testimonios() {
             <a className={styles.maps} href="https://www.google.com/maps/place/totto+gelato/data=!4m2!3m1!1s0x85d1ff12d2602757:0x5594c11e6dae3397"
               target="_blank" rel="noopener noreferrer">
               <SourceIcon source="Google" />
-              <strong>4.7 / 5</strong> · 175 reseñas en Google
+              <strong>4.7 / 5</strong> · 181 reseñas en Google
               <span className="-rotate-45"><Arrow /></span>
             </a>
           </div>

@@ -134,7 +134,7 @@ export default function RootLayout({
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.7",
-                "reviewCount": "175"
+                "reviewCount": "181"
               }
             })
           }}

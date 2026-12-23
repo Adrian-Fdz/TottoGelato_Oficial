@@ -1,5 +1,5 @@
 export type SaborCategoria = "gourmet" | "top" | "select";
-export type SaborEstado = "nuevo" | "temporal" | null;
+export type SaborEstado = "nuevo" | "temporal" | "navidad" | null;
 export type SaborEtiqueta = "sin-azucar";
 export type SaborBase = "sorbeto" | "gelato";
 export type SaborGrupo = "chocolate" | "frutales";
@@ -22,6 +22,39 @@ export type Sabor = {
 // Fotos reales de la vitrina (public/images/helados). Las descripciones
 // son provisionales; los ingredientes se llenan cuando la tienda los confirme.
 export const sabores: Sabor[] = [
+  {
+    id: 35,
+    nombre: "Galleta de Jengibre",
+    descripcion: "La galleta de las fiestas hecha gelato: jengibre, especias y trocitos de galleta en cada cucharada.",
+    estado: "navidad",
+    etiquetas: [],
+    base: "gelato",
+    grupos: [],
+    imagen: "/images/helados/catalogo/galleta-jengibre.webp",
+    destacado: false,
+  },
+  {
+    id: 36,
+    nombre: "Ponche Navideño",
+    descripcion: "El ponche de las posadas convertido en gelato, con fruta y canela como el de la olla de la abuela.",
+    estado: "navidad",
+    etiquetas: [],
+    base: "gelato",
+    grupos: [],
+    imagen: "/images/helados/catalogo/ponche-navideno.webp",
+    destacado: false,
+  },
+  {
+    id: 37,
+    nombre: "Tronco Navideño",
+    descripcion: "Vainilla y chocolate en remolino, inspirado en el pastel que corona la cena de Navidad.",
+    estado: "navidad",
+    etiquetas: [],
+    base: "gelato",
+    grupos: ["chocolate"],
+    imagen: "/images/helados/catalogo/tronco-navideno.webp",
+    destacado: false,
+  },
   {
     id: 1,
     nombre: "Abuelita",
@@ -111,6 +144,17 @@ export const sabores: Sabor[] = [
     destacado: false,
   },
   {
+    id: 38,
+    nombre: "Chocolate Belga",
+    descripcion: "Chocolate intenso y sedoso, para los que no negocian con el cacao.",
+    estado: null,
+    etiquetas: [],
+    base: "gelato",
+    grupos: ["chocolate"],
+    imagen: "/images/helados/catalogo/chocolate-belga.webp",
+    destacado: false,
+  },
+  {
     id: 9,
     nombre: "Cookies n' Cream",
     descripcion: "Crema suave repleta de trozos de galleta de chocolate. Crujiente, cremoso y muy popular con los peques.",
@@ -160,9 +204,31 @@ export const sabores: Sabor[] = [
     descripcion: "La fruta de siempre, dulce y fresca. Sabe a tarde de primavera.",
     estado: null,
     etiquetas: [],
-    base: "sorbeto",
+    base: "gelato",
     grupos: ["frutales"],
     imagen: "/images/helados/catalogo/fresa.webp",
+    destacado: false,
+  },
+  {
+    id: 39,
+    nombre: "Fresa Sorbeto",
+    descripcion: "La fresa en versión sorbeto: ligera, ácida y muy refrescante.",
+    estado: null,
+    etiquetas: [],
+    base: "sorbeto",
+    grupos: ["frutales"],
+    imagen: "/images/helados/catalogo/fresa-sorbeto.webp",
+    destacado: false,
+  },
+  {
+    id: 40,
+    nombre: "Fresacuya",
+    descripcion: "Fresa y maracuyá en la misma cucharada: dulce, ácida y tropical.",
+    estado: null,
+    etiquetas: [],
+    base: "sorbeto",
+    grupos: ["frutales"],
+    imagen: "/images/helados/catalogo/fresacuya.webp",
     destacado: false,
   },
   {
@@ -229,6 +295,17 @@ export const sabores: Sabor[] = [
     base: "gelato",
     grupos: [],
     imagen: "/images/helados/catalogo/lotus.webp",
+    destacado: false,
+  },
+  {
+    id: 41,
+    nombre: "Mamey",
+    descripcion: "El mamey de los mercados mexicanos, cremoso y dulce como la fruta bien madura.",
+    estado: null,
+    etiquetas: [],
+    base: "gelato",
+    grupos: ["frutales"],
+    imagen: "/images/helados/catalogo/mamey.webp",
     destacado: false,
   },
   {
@@ -306,6 +383,17 @@ export const sabores: Sabor[] = [
     base: "sorbeto",
     grupos: ["frutales"],
     imagen: "/images/helados/catalogo/naranja-spicy.webp",
+    destacado: false,
+  },
+  {
+    id: 42,
+    nombre: "Nata",
+    descripcion: "Sencillo y delicado: el sabor de la nata fresca en un gelato muy cremoso.",
+    estado: null,
+    etiquetas: [],
+    base: "gelato",
+    grupos: [],
+    imagen: "/images/helados/catalogo/nata.webp",
     destacado: false,
   },
   {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { sabores, type Sabor, type SaborBase, type SaborEtiqueta, type SaborGrupo } from "@/data/sabores";
+import { sabores, type Sabor } from "@/data/sabores";
 import FlavorCard from "@/components/ui/FlavorCard";
 import TottoJourney from "@/components/ui/TottoJourney";
 import TottoTimeline from "@/components/ui/TottoTimeline";
@@ -12,15 +12,17 @@ import styles from "./SaboresCatalog.module.css";
 
 const poses = ["sniff", "sit", "play", "sleep", "wave", "stand", "sniff", "wave", "sit"];
 
-type Filter = SaborBase | SaborGrupo | SaborEtiqueta;
-
-const filters: { name: string; value: Filter | null; pose: string }[] = [
-  { name: "Todos", value: null, pose: "stand" },
-  { name: "Gelato", value: "gelato", pose: "sniff" },
-  { name: "Sorbeto", value: "sorbeto", pose: "play" },
-  { name: "Frutales", value: "frutales", pose: "sit" },
-  { name: "Chocolate", value: "chocolate", pose: "wave" },
-  { name: "Sin azúcar", value: "sin-azucar", pose: "cap" },
+const filters: { name: string; pose: string; matches?: (sabor: Sabor) => boolean }[] = [
+  { name: "Todos", pose: "stand" },
+  { name: "Gelato", pose: "sniff", matches: sabor => sabor.base === "gelato" },
+  { name: "Sorbeto", pose: "play", matches: sabor => sabor.base === "sorbeto" },
+  { name: "Frutales", pose: "sit", matches: sabor => sabor.grupos.includes("frutales") },
+  { name: "Chocolate", pose: "wave", matches: sabor => sabor.grupos.includes("chocolate") },
+  {
+    name: "De temporada",
+    pose: sabores.some(sabor => sabor.estado === "navidad") ? "santa" : "cap",
+    matches: sabor => sabor.estado === "navidad" || sabor.estado === "temporal",
+  },
 ];
 
 function CatalogHeader() {
@@ -55,10 +57,8 @@ function CatalogHeader() {
 export default function SaboresCatalog() {
   const [active, setActive] = useState(0);
   const [selected, setSelected] = useState<Sabor | null>(null);
-  const filter = filters[active].value;
-  const results = filter
-    ? sabores.filter(sabor => [sabor.base, ...sabor.grupos, ...sabor.etiquetas].includes(filter))
-    : sabores;
+  const { matches } = filters[active];
+  const results = matches ? sabores.filter(matches) : sabores;
 
   return (
     <main className={`relative min-h-screen overflow-x-clip bg-[#fbf7e6] text-totto-dark ${journey.route}`}>
@@ -75,7 +75,7 @@ export default function SaboresCatalog() {
       </div>
 
       <section className="bg-texture-waffle mt-5 border-t border-totto-red/15 pb-20 md:mt-8" aria-label="Catálogo de sabores">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 md:px-8">
+        <div className={`mx-auto px-3 sm:px-6 md:px-8 ${results.length === 3 ? "max-w-5xl" : "max-w-7xl"}`}>
           <div className={styles.toolbar}>
             <p role="status" aria-atomic="true" className="font-condensed text-lg font-bold uppercase sm:text-2xl">
               <span className="text-totto-red">{results.length}</span> {results.length === 1 ? "sabor" : "sabores"}
@@ -99,9 +99,9 @@ export default function SaboresCatalog() {
               <strong>Gourmet</strong> · Tradicionales italianos &nbsp; <strong>Top</strong> · Recetas locales innovadoras &nbsp; <strong>Select</strong> · Ediciones especiales
             </p>
           )}
-          <div data-totto-catalog className={`${journey.catalog} grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6`}>
+          <div data-totto-catalog className={`${journey.catalog} grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:gap-6 ${results.length === 3 ? styles.trio : "lg:grid-cols-4"}`}>
             {results.map((sabor, index) => (
-              <FlavorCard key={sabor.id} sabor={sabor} pose={poses[index % poses.length]} onClick={setSelected} eager={index < 4} />
+              <FlavorCard key={sabor.id} sabor={sabor} pose={sabor.estado === "navidad" ? "santa" : poses[index % poses.length]} onClick={setSelected} eager={index < 4} />
             ))}
           </div>
           {results.length === 0 && (

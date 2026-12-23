@@ -1,0 +1,64 @@
+/* Holiday treatments for the flavor cards. "navidad" is the full seasonal
+   edition; "nuevo" only gets a light festive nod. */
+
+.navidad {
+  --pine: #17402f;
+  --gold: #e6b85c;
+  border-color: rgb(230 184 92 / 45%);
+  color: var(--color-totto-cream);
+  background-color: var(--pine);
+  background-image:
+    radial-gradient(circle, rgb(255 250 226 / 22%) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle, rgb(255 250 226 / 14%) 0 1px, transparent 1.4px);
+  background-size: 2.9rem 2.9rem, 4.3rem 4.3rem;
+  background-position: 0 0, 1.4rem 2rem;
+  box-shadow: 0 14px 34px -14px rgb(23 64 47 / 55%);
+}
+
+.navidad:hover { box-shadow: 0 20px 40px -14px rgb(23 64 47 / 65%); }
+
+.navidad .photo {
+  box-shadow: 0 0 0 2px var(--gold), 0 0 0 5px var(--pine), 0 0 0 6px rgb(230 184 92 / 45%);
+}
+
+.navidad .base { color: var(--gold); }
+.navidad .name { color: var(--color-totto-cream); }
+.navidad:hover .name { color: var(--gold); }
+.navidad .desc { color: rgb(255 250 226 / 78%); }
+
+/* Candy-cane band along the bottom edge of the photo. */
+.cane {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 0.4rem;
+  background: repeating-linear-gradient(-45deg, #c62828 0 0.45rem, #fffdf6 0.45rem 0.9rem);
+  pointer-events: none;
+}
+
+.navidad .cane {
+  height: 0.55rem;
+  background: repeating-linear-gradient(-45deg, #c62828 0 0.5rem, #fffdf6 0.5rem 0.75rem, #1f6b46 0.75rem 1.25rem, #fffdf6 1.25rem 1.5rem);
+}
+
+/* Small "Edición navideña" seal on the text side of the seasonal cards. */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.seal svg { width: 0.95rem; height: 0.95rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal svg { transition: rotate 600ms var(--ease-out-soft); }
+  .navidad:hover .seal svg { rotate: 60deg; }
+}

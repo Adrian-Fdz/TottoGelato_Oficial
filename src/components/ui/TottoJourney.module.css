@@ -49,6 +49,14 @@
 
 .route [data-totto="cap"] { background-position-x: 100%; }
 
+.route [data-totto="santa"] {
+  background-image: url("/images/totto-navidad.webp");
+  background-size: contain;
+}
+
+/* The Christmas pose faces left on the timeline. Card poses start facing right. */
+.catalog [data-totto="santa"] { transform: scaleX(-1); }
+
 .route [data-totto][data-landed] {
   visibility: visible;
 }

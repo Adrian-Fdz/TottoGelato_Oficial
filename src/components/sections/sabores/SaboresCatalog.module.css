@@ -135,6 +135,9 @@
 }
 
 @media (width < 48rem) {
+  .trio { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .trio > article { grid-column: span 2; }
+  .trio > article:last-child { grid-column: 2 / span 2; }
   .dialog { max-width: max(21rem, 52svh); }
   .filters button {
     flex: 1 1 auto;
