@@ -18,7 +18,7 @@ const flavors = [
   {
     name: "Ponche Navideño",
     tag: "Navidad · Frutal",
-    desc: "El ponche de las posadas, con fruta y canela, convertido en gelato.",
+    desc: "El ponche de las posadas convertido en un sorbeto de frutas.",
     img: "/images/helados/portada/ponche-navideno.webp",
     accent: "#d9822b",
   },

@@ -3,13 +3,17 @@ export type SaborEstado = "nuevo" | "temporal" | "navidad" | null;
 export type SaborEtiqueta = "sin-azucar";
 export type SaborBase = "sorbeto" | "gelato";
 export type SaborGrupo = "chocolate" | "frutales";
+export type Alergeno =
+  | "Leche" | "Trigo" | "Soya" | "Huevo" | "Gluten" | "Cacahuate"
+  | "Almendra" | "Avellana" | "Nuez" | "Frutos secos" | "Pistache" | "Nuez de la India"
+  | "Coco" | "Ajonjolí" | "Sulfitos" | "Mostaza" | "Apio" | "Altramuz"
+  | "Pescado" | "Crustáceos" | "Moluscos";
 
 export type Sabor = {
   id: number;
   nombre: string;
   descripcion: string;
-  /** Lista completa; vacía hasta que la tienda la confirme. */
-  ingredientes?: string;
+  alergenos: [Alergeno, ...Alergeno[]];
   categoria?: SaborCategoria;
   estado: SaborEstado;
   etiquetas: SaborEtiqueta[];
@@ -19,12 +23,12 @@ export type Sabor = {
   destacado: boolean;
 };
 
-// Fotos reales de la vitrina (public/images/helados). Las descripciones
-// son provisionales; los ingredientes se llenan cuando la tienda los confirme.
+// Alérgenos declarados por la tienda para cada receta.
 export const sabores: Sabor[] = [
   {
     id: 35,
     nombre: "Galleta de Jengibre",
+    alergenos: ["Leche", "Trigo", "Soya"],
     descripcion: "La galleta de las fiestas hecha gelato: jengibre, especias y trocitos de galleta en cada cucharada.",
     estado: "navidad",
     etiquetas: [],
@@ -36,17 +40,19 @@ export const sabores: Sabor[] = [
   {
     id: 36,
     nombre: "Ponche Navideño",
-    descripcion: "El ponche de las posadas convertido en gelato, con fruta y canela como el de la olla de la abuela.",
+    alergenos: ["Soya"],
+    descripcion: "El ponche de las posadas en un sorbeto de frutas, como el de la olla de la abuela.",
     estado: "navidad",
     etiquetas: [],
-    base: "gelato",
-    grupos: [],
+    base: "sorbeto",
+    grupos: ["frutales"],
     imagen: "/images/helados/catalogo/ponche-navideno.webp",
     destacado: false,
   },
   {
     id: 37,
     nombre: "Tronco Navideño",
+    alergenos: ["Leche", "Trigo", "Huevo", "Soya"],
     descripcion: "Vainilla y chocolate en remolino, inspirado en el pastel que corona la cena de Navidad.",
     estado: "navidad",
     etiquetas: [],
@@ -58,6 +64,7 @@ export const sabores: Sabor[] = [
   {
     id: 1,
     nombre: "Abuelita",
+    alergenos: ["Leche", "Soya"],
     descripcion: "Sabe a chocolate caliente de la abuela, pero en frío. Dulce, especiado y lleno de nostalgia.",
     estado: null,
     etiquetas: [],
@@ -69,6 +76,7 @@ export const sabores: Sabor[] = [
   {
     id: 2,
     nombre: "Ate de Guayaba",
+    alergenos: ["Leche"],
     descripcion: "El antojo de sobremesa en gelato: base cremosa coronada con cubitos de ate de guayaba.",
     estado: null,
     etiquetas: [],
@@ -80,6 +88,7 @@ export const sabores: Sabor[] = [
   {
     id: 3,
     nombre: "Brownie",
+    alergenos: ["Leche", "Trigo", "Huevo"],
     descripcion: "Chocolate sobre chocolate, con trozos de brownie que se mastican en cada cucharada.",
     estado: null,
     etiquetas: [],
@@ -91,6 +100,7 @@ export const sabores: Sabor[] = [
   {
     id: 4,
     nombre: "Café Almendra",
+    alergenos: ["Leche", "Almendra"],
     descripcion: "Café suave que se encuentra con el toque tostado de la almendra. La pausa de media tarde.",
     estado: null,
     etiquetas: [],
@@ -102,6 +112,7 @@ export const sabores: Sabor[] = [
   {
     id: 5,
     nombre: "Café Espresso",
+    alergenos: ["Leche"],
     descripcion: "Para los de café sin rodeos: intenso, aromático y con carácter de barra italiana.",
     estado: null,
     etiquetas: [],
@@ -113,6 +124,7 @@ export const sabores: Sabor[] = [
   {
     id: 6,
     nombre: "Cajeta",
+    alergenos: ["Leche"],
     descripcion: "Dulce de leche de cabra a la mexicana, cremoso y con ese final acaramelado que pide otra cucharada.",
     estado: null,
     etiquetas: [],
@@ -124,6 +136,7 @@ export const sabores: Sabor[] = [
   {
     id: 7,
     nombre: "Caramelo",
+    alergenos: ["Leche"],
     descripcion: "Dorado, sedoso y dulce en su punto. El consentido de quienes no se complican.",
     estado: null,
     etiquetas: [],
@@ -135,6 +148,7 @@ export const sabores: Sabor[] = [
   {
     id: 8,
     nombre: "Chocobanana",
+    alergenos: ["Leche", "Soya"],
     descripcion: "La chocobanana de la feria convertida en gelato: plátano maduro y chocolate.",
     estado: null,
     etiquetas: [],
@@ -146,6 +160,7 @@ export const sabores: Sabor[] = [
   {
     id: 38,
     nombre: "Chocolate Belga",
+    alergenos: ["Leche", "Soya"],
     descripcion: "Chocolate intenso y sedoso, para los que no negocian con el cacao.",
     estado: null,
     etiquetas: [],
@@ -157,6 +172,7 @@ export const sabores: Sabor[] = [
   {
     id: 9,
     nombre: "Cookies n' Cream",
+    alergenos: ["Leche", "Trigo", "Soya"],
     descripcion: "Crema suave repleta de trozos de galleta de chocolate. Crujiente, cremoso y muy popular con los peques.",
     estado: null,
     etiquetas: [],
@@ -168,6 +184,7 @@ export const sabores: Sabor[] = [
   {
     id: 10,
     nombre: "Crème Brûlée",
+    alergenos: ["Leche", "Huevo"],
     descripcion: "El postre francés en vasito: crema delicada con notas de azúcar quemada.",
     estado: null,
     etiquetas: [],
@@ -179,6 +196,7 @@ export const sabores: Sabor[] = [
   {
     id: 11,
     nombre: "Ferrero",
+    alergenos: ["Leche", "Avellana", "Gluten", "Huevo", "Soya"],
     descripcion: "Avellana y chocolate con aire de bombón fino. Para darse un lujo sin motivo.",
     estado: null,
     etiquetas: [],
@@ -190,6 +208,7 @@ export const sabores: Sabor[] = [
   {
     id: 12,
     nombre: "Frambuesa",
+    alergenos: ["Soya"],
     descripcion: "Vivaz y un poco ácida, con un color rosa intenso que ya refresca con solo verla.",
     estado: null,
     etiquetas: [],
@@ -201,6 +220,7 @@ export const sabores: Sabor[] = [
   {
     id: 13,
     nombre: "Fresa",
+    alergenos: ["Leche"],
     descripcion: "La fruta de siempre, dulce y fresca. Sabe a tarde de primavera.",
     estado: null,
     etiquetas: [],
@@ -212,6 +232,7 @@ export const sabores: Sabor[] = [
   {
     id: 39,
     nombre: "Fresa Sorbeto",
+    alergenos: ["Soya"],
     descripcion: "La fresa en versión sorbeto: ligera, ácida y muy refrescante.",
     estado: null,
     etiquetas: [],
@@ -223,6 +244,7 @@ export const sabores: Sabor[] = [
   {
     id: 40,
     nombre: "Fresacuya",
+    alergenos: ["Soya"],
     descripcion: "Fresa y maracuyá en la misma cucharada: dulce, ácida y tropical.",
     estado: null,
     etiquetas: [],
@@ -234,6 +256,7 @@ export const sabores: Sabor[] = [
   {
     id: 14,
     nombre: "Frutos Rojos",
+    alergenos: ["Soya"],
     descripcion: "Una mezcla de bayas entre dulce y ácida, de color profundo y sabor vibrante.",
     estado: null,
     etiquetas: [],
@@ -245,6 +268,7 @@ export const sabores: Sabor[] = [
   {
     id: 15,
     nombre: "Gansito",
+    alergenos: ["Leche", "Trigo", "Huevo", "Soya"],
     descripcion: "El pastelito de tu infancia hecho gelato. Un bocado y regresas al recreo.",
     estado: null,
     etiquetas: [],
@@ -256,6 +280,7 @@ export const sabores: Sabor[] = [
   {
     id: 16,
     nombre: "Guayaba",
+    alergenos: ["Soya"],
     descripcion: "Aromática y muy mexicana, con el dulzor perfumado de la guayaba madura.",
     estado: null,
     etiquetas: [],
@@ -267,6 +292,7 @@ export const sabores: Sabor[] = [
   {
     id: 17,
     nombre: "Kit-Kat",
+    alergenos: ["Leche", "Trigo", "Soya"],
     descripcion: "Cremosidad con trocitos de barquillo y chocolate que crujen al morder.",
     estado: null,
     etiquetas: [],
@@ -278,6 +304,7 @@ export const sabores: Sabor[] = [
   {
     id: 18,
     nombre: "Limón",
+    alergenos: ["Soya"],
     descripcion: "Ácido, limpio y helado: el remedio clásico contra el calor.",
     estado: null,
     etiquetas: [],
@@ -289,6 +316,7 @@ export const sabores: Sabor[] = [
   {
     id: 19,
     nombre: "Lotus",
+    alergenos: ["Leche", "Trigo", "Soya"],
     descripcion: "Con el sabor acaramelado y especiado de la galleta Lotus, el compañero del café vuelto postre.",
     estado: null,
     etiquetas: [],
@@ -300,6 +328,7 @@ export const sabores: Sabor[] = [
   {
     id: 41,
     nombre: "Mamey",
+    alergenos: ["Leche"],
     descripcion: "El mamey de los mercados mexicanos, cremoso y dulce como la fruta bien madura.",
     estado: null,
     etiquetas: [],
@@ -311,6 +340,7 @@ export const sabores: Sabor[] = [
   {
     id: 20,
     nombre: "Mandarina",
+    alergenos: ["Soya"],
     descripcion: "Cítrica y dulce, como pelar una mandarina en un día de sol.",
     estado: null,
     etiquetas: [],
@@ -322,6 +352,7 @@ export const sabores: Sabor[] = [
   {
     id: 21,
     nombre: "Mango Spicy",
+    alergenos: ["Soya"],
     descripcion: "Mango dulce que termina con un piquín travieso. Sabe a puesto de fruta con chilito.",
     estado: null,
     etiquetas: [],
@@ -333,6 +364,7 @@ export const sabores: Sabor[] = [
   {
     id: 22,
     nombre: "Mango",
+    alergenos: ["Soya"],
     descripcion: "Jugoso, dorado y tropical. El verano entero en un vasito.",
     estado: null,
     etiquetas: [],
@@ -344,6 +376,7 @@ export const sabores: Sabor[] = [
   {
     id: 23,
     nombre: "Manzana Verde",
+    alergenos: ["Soya"],
     descripcion: "Crujiente en sabor y con una acidez juguetona que despierta el paladar.",
     estado: null,
     etiquetas: [],
@@ -355,6 +388,7 @@ export const sabores: Sabor[] = [
   {
     id: 24,
     nombre: "Maracuyá",
+    alergenos: ["Soya"],
     descripcion: "La fruta de la pasión en todo su esplendor: ácida, perfumada e imposible de ignorar.",
     estado: null,
     etiquetas: [],
@@ -366,6 +400,7 @@ export const sabores: Sabor[] = [
   {
     id: 25,
     nombre: "Mazapán",
+    alergenos: ["Leche", "Cacahuate"],
     descripcion: "Cacahuate dulce que se deshace en la boca, igual que el mazapán de la tiendita.",
     estado: null,
     etiquetas: [],
@@ -377,6 +412,7 @@ export const sabores: Sabor[] = [
   {
     id: 26,
     nombre: "Naranja Spicy",
+    alergenos: ["Soya"],
     descripcion: "Naranja fresca con un golpe enchilado. Cítrico primero, picosito después.",
     estado: null,
     etiquetas: [],
@@ -388,6 +424,7 @@ export const sabores: Sabor[] = [
   {
     id: 42,
     nombre: "Nata",
+    alergenos: ["Leche"],
     descripcion: "Sencillo y delicado: el sabor de la nata fresca en un gelato muy cremoso.",
     estado: null,
     etiquetas: [],
@@ -399,6 +436,7 @@ export const sabores: Sabor[] = [
   {
     id: 27,
     nombre: "Nuez",
+    alergenos: ["Leche", "Nuez"],
     descripcion: "Cremoso y tostado, con el sabor cálido y elegante de la nuez.",
     estado: null,
     etiquetas: [],
@@ -410,6 +448,7 @@ export const sabores: Sabor[] = [
   {
     id: 28,
     nombre: "Nutella",
+    alergenos: ["Leche", "Avellana", "Soya"],
     descripcion: "Avellana con cacao, untuoso e irresistible. Nadie se arrepiente de pedirlo.",
     estado: null,
     etiquetas: [],
@@ -421,6 +460,7 @@ export const sabores: Sabor[] = [
   {
     id: 29,
     nombre: "Plátano",
+    alergenos: ["Leche"],
     descripcion: "Plátano maduro, suave y reconfortante. Sencillo y bueno.",
     estado: null,
     etiquetas: [],
@@ -432,6 +472,7 @@ export const sabores: Sabor[] = [
   {
     id: 30,
     nombre: "Ron con Pasas",
+    alergenos: ["Leche"],
     descripcion: "Un clásico con temperamento: pasas jugosas y el calorcito del ron.",
     estado: null,
     etiquetas: [],
@@ -443,6 +484,7 @@ export const sabores: Sabor[] = [
   {
     id: 31,
     nombre: "Stracciatella",
+    alergenos: ["Leche", "Soya"],
     descripcion: "El clásico italiano: crema láctea atravesada por finas láminas de chocolate que crujen.",
     estado: null,
     etiquetas: [],
@@ -454,6 +496,7 @@ export const sabores: Sabor[] = [
   {
     id: 32,
     nombre: "Tiramisú",
+    alergenos: ["Leche", "Huevo", "Soya", "Cacahuate", "Frutos secos"],
     descripcion: "Café, crema y cacao en el orden que dicta Italia. Un postre completo en cada cucharada.",
     estado: null,
     etiquetas: [],
@@ -465,6 +508,7 @@ export const sabores: Sabor[] = [
   {
     id: 33,
     nombre: "Unicornio",
+    alergenos: ["Leche"],
     descripcion: "Remolinos rosa y azul que convierten el vasito en fiesta. Magia para chicos y grandes.",
     estado: null,
     etiquetas: [],
@@ -476,6 +520,7 @@ export const sabores: Sabor[] = [
   {
     id: 34,
     nombre: "Vainilla Francesa",
+    alergenos: ["Leche"],
     descripcion: "Vainilla redonda y cremosa, con la suavidad de una crema a la francesa. Va con todo.",
     estado: null,
     etiquetas: [],
